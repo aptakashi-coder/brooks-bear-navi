@@ -1,0 +1,12 @@
+name: 予測PDFの形式を確認（一時）
+on:
+  workflow_dispatch:
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: |
+          curl -sSL -A "Mozilla/5.0" -o p.html "https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.salmon"
+          grep -o 'href="[^"]*"[^>]*>[^<]*Sockeye Salmon Forecast' p.html | head -3
+          for u in 1844150625 1745780946; do curl -sSL -A "Mozilla/5.0" -o f.pdf "https://www.adfg.alaska.gov/static/applications/dcfnewsrelease/$u.pdf"; pdftotext -layout f.pdf f.txt; echo "=== $u"; grep -n -i -B3 -A1 "naknek" f.txt | head -40; grep -n -i "millions\|thousands" f.txt | head; done
