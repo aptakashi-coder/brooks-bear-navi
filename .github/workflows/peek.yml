@@ -8,5 +8,7 @@ jobs:
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: |
           curl -sSL -A "Mozilla/5.0" -o p.html "https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.salmon"
-          grep -o 'href="[^"]*"[^>]*>[^<]*Sockeye Salmon Forecast' p.html | head -3
-          for u in 1844150625 1745780946; do curl -sSL -A "Mozilla/5.0" -o f.pdf "https://www.adfg.alaska.gov/static/applications/dcfnewsrelease/$u.pdf"; pdftotext -layout f.pdf f.txt; echo "=== $u"; grep -n -i -B3 -A1 "naknek" f.txt | head -40; grep -n -i "millions\|thousands" f.txt | head; done
+          wc -c p.html; head -c 1500 p.html; echo; grep -o 'href="[^"]*"[^>]*>[^<]*Sockeye Salmon Forecast' p.html | head -3
+          curl -sS -A "brooks-bear-navi-updater (GitHub Actions)" -o r.html -w "%{http_code}\n" --data "dateDropdown=07-10-2026" "https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.harvestsummary"; wc -c r.html; grep -o "Naknek River[^<]\{0,40\}" r.html | head -3; sed 's/<[^>]*>/ /g' r.html | tr -s ' \n' ' ' | grep -o "Naknek River.\{0,60\}" | head -2
+          curl -sSI -A "Mozilla/5.0" "https://www.adfg.alaska.gov/static/applications/dcfnewsrelease/1844150625.pdf" | head -12
+          for u in 1844150625; do curl -sSL -A "Mozilla/5.0" -o f.pdf "https://www.adfg.alaska.gov/static/applications/dcfnewsrelease/$u.pdf"; pdftotext -layout f.pdf f.txt; echo "=== $u"; grep -n -i -B3 -A1 "naknek" f.txt | head -40; grep -n -i "millions\|thousands" f.txt | head; done
