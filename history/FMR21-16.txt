@@ -1,0 +1,185 @@
+### FMR21-16
+Fishery Management Report No. 21-16
+
+
+
+2020 Bristol Bay Area Annual Management Report
+
+
+by
+Aaron Tiernan
+Travis Elison
+Tim Sands
+Jordan Head
+Stacy Vega
+and
+Gayle Neufeld
+
+
+
+
+                                     June 2021
+Alaska Department of Fish and Game           Divisions of Sport Fish and Commercial Fisheries
+                                           Symbols and Abbreviations
+The following symbols and abbreviations, and others approved for the Système International d'Unités (SI), are used
+without definition in the following reports by the Divisions of Sport Fish and of Commercial Fisheries: Fishery
+Manuscripts, Fishery Data Series Reports, Fishery Management Reports, and Special Publications. All others,
+including deviations from definitions listed below, are noted in the text at first mention, as well as in the titles or
+footnotes of tables, and in figure or figure captions.
+Weights and measures (metric)            General                                         Mathematics, statistics
+centimeter                       cm      Alaska Administrative                           all standard mathematical
+deciliter                        dL         Code                     AAC                    signs, symbols and
+gram                             g       all commonly accepted                              abbreviations
+hectare                          ha         abbreviations            e.g., Mr., Mrs.,    alternate hypothesis             HA
+kilogram                         
+### Naknek daily tables
+                                      TABLE OF CONTENTS (Continued)
+APPENDIX A: SALMON........................................................................................................................................... 65
+APPENDIX B: HERRING ........................................................................................................................................ 101
+APPENDIX C: 2020 BRISTOL BAY SALMON OUTLOOK ................................................................................. 109
+APPENDIX D: 2020 TOGIAK OUTLOOK ............................................................................................................. 119
+
+                                                               LIST OF TABLES
+Table                                                                                                                                                                    Page
+     1      Comparison of inshore sockeye salmon forecast versus actual run, escapement goals versus actual
+            escapements, and projected versus actual commercial catch, by river system and district, in thousands
+            of fish, Bristol Bay, 2020. ............................................................................................................................. 26
+     2      Forecast of total sockeye salmon returns by age class, river system and district, in thousands of fish,
+            Bristol Bay, 2020........................................................................................................................................... 27
+     3      Mean round weight, price per pound, and total exvessel value of the commercial salmon catch by
+            species, Bristol Bay, 2020. ............................................................................................................................ 27
+     4      Commercial salmon processors and buyers operating in Bristol Bay, 2020. ................................................ 28
+     5      Commercial salmon catch by district, river, and species, in numbers of fish, Bristol Bay, 2020.................. 29
+     6      Daily and cumulative escapement estimates by salmon species, Nushagak River sonar project, Bristol
+            Bay, 2020. ..................................................................................................................................................... 30
+     7      Daily sockeye salmon escapement tower counts by river system, eastside Bristol Bay, 2020. ..................... 32
+     8      Commercial and subsistence fishing emergency orders, by period, district and statistical area, Bristol
+            Bay eastside, 2020. ........................................................................................................................................ 33
+     9      Commercial salmon catch by date and species, in numbers of fish, Naknek-Kvichak District, Bristol
+            Bay, 2020. ..................................................................................................................................................... 38
+   10       Daily district registration of drift gillnet permit holders and dual vessel registration, by district, Bristol
+            Bay, 2020. ..................................................................................................................................................... 40
+   11       Comparison of daily sockeye escapement estimates by tower count and river test fish enumeration
+            methods, Kvichak River, Bristol Bay 2020. .................................................................................................. 41
+   12       Commercial salmon catch by species, in numbers of fish, Egegik District, Bristol Bay 2020...................... 42
+   13       Comparison of daily sockeye escapement estimates by tower count and river test fish enumeration
+            methods, Egegik River, Bristol Bay 2020. .................................................................................................... 45
+   14       Inshore run of sockeye salmon by age class, river system, and district, in thousands of fish, Bristol
+            Bay, 2020. ..................................................................................................................................................... 46
+   15       Commercial catch by date and species, in numbers of fish, Ugashik District, Bristol Bay, 2020. ................ 47
+   16       Comparison of daily sockeye escapement estimates by tower count and river test fish enumeration
+            methods, Ugashik River, Bristol Bay 2020. .................................................................................................. 49
+   17       Daily sockeye salmon escapement tower counts by river system, Bristol Bay westside, 2020..................... 50
+   18       Commercial salmon catch by date and species, in numbers of fish, Nushagak District, Bristol Bay,
+            2020. .............................................................................................................................................................. 52
+   19       Commercial fishing emergency orders, by district and statistical area, Bristol Bay westside, 2020. ............ 54
+   20       Commercial salmon catch by date and species, in numbers of fish, Togiak District, Bristol Bay, 2020. ..... 58
+   21       Commercial herring sac roe and spawn-on-kelp buyers in Togiak District, 2020. ....................................... 59
+   22       Daily observed estimates in short tons of herring, by index area, Togiak District, 2020. ............................. 59
+   23       Emergency order (EO) commercial fishing periods for herring sac roe and spawn-on-kelp, Togiak
+            District, 2020. ................................................................................................................................................ 60
+
+
+
+
+                                                                                       ii
+
+
+  Table 7.–Daily sockeye salmon escapement tower counts by river system, eastside Bristol Bay, 2020.
+         Kvichak River         Naknek River          Alagnak River         Egegik River          Ugashik River
+Date     Daily     Cum.        Daily     Cum.        Daily     Cum.        Daily     Cum.        Daily     Cum.
+6/17
+6/18                                                                       1,146       1,146
+6/19                             678         678                           5,034       6,180
+6/20                           4,074       4,752                           2,490       8,670
+6/21                           9,084      13,836                          12,762      21,432
+6/22        78          78     4,008      17,844                          12,534      33,966
+6/23       132         210     7,140      24,984                          13,488      47,454
+6/24         0         210    12,270      37,254                          49,908      97,362
+6/25         0         210    15,486      52,740                          19,506     116,868
+6/26        66         276    19,194      71,934                          17,580     134,448
+6/27       102         378    33,522     105,456                           9,564     144,012       966         966
+6/28     1,302       1,680     5,430     110,886                          30,480     174,492     1,704       2,670
+6/29       882       2,562     9,066     119,952                          19,212     193,704     1,932       4,602
+6/30     2,058       4,620   159,030     278,982     2,946       2,946    14,340     208,044     2,994       7,596
+7/1     15,810      20,430    22,470     301,452    15,510      18,456    69,006     277,050     3,552      11,148
+7/2     32,046      52,476     2,130     303,582    12,258      30,714   100,344     377,394     5,886      17,034
+7/3     39,114      91,590     4,188     307,770     2,652      33,366    26,994     404,388     4,680      21,714
+7/4      7,416      99,006   334,374     642,144       762      34,128    22,386     426,774     8,094      29,808
+7/5      8,064     107,070    38,646     680,790    86,094     120,222    40,356     467,130     4,194      34,002
+7/6    106,980     214,050   478,884   1,159,674    40,302     160,524   183,018     650,148     3,252      37,254
+7/7    170,142     384,192   262,140   1,421,814    85,266     245,790   104,736     754,884     7,332      44,586
+7/8    200,460     584,652   585,294   2,007,108   119,220     365,010   195,336     950,220     9,006      53,592
+7/9    232,164     816,816   502,830   2,509,938   136,644     501,654   248,796   1,199,016    27,948      81,540
+7/10   429,006   1,245,822   102,552   2,612,490   315,420     817,074   328,554   1,527,570    75,222     156,762
+7/11   490,938   1,736,760   265,002   2,877,492   244,836   1,061,910   178,830   1,706,400   153,090     309,852
+7/12   536,448   2,273,208   440,688   3,318,180   246,942   1,308,852   129,096   1,835,496   124,554     434,406
+7/13   469,806   2,743,014    92,052   3,410,232   295,320   1,604,172   130,752   1,966,248   184,860     619,266
+7/14   628,572   3,371,586   217,554   3,627,786   130,044   1,734,216    61,950   2,028,198   135,258     754,524
+7/15   176,034   3,547,620   263,298   3,891,084   171,090   1,905,306   101,310   2,129,508   147,498     902,022
+7/16   187,764   3,735,384    73,182   3,964,266   134,514   2,039,820    88,536   2,218,044   123,144   1,025,166
+7/17   121,974   3,857,358    33,768   3,998,034    43,140   2,082,960    61,902   2,279,946   119,376   1,144,542
+7/18    53,820   3,911,178    32,520   4,030,554    48,654   2,131,614    27,240   2,307,186    97,392   1,241,934
+7/19    32,334   3,943,512    33,456   4,064,010    44,250   2,175,864    17,472   2,324,658    85,488   1,327,422
+7/20    27,576   3,971,088    27,924   4,091,934    34,776   2,210,640    12,954   2,337,612    47,166   1,374,588
+7/21    13,662   3,984,750    20,226   4,112,160    41,922   2,252,562    20,856   2,358,468    52,614   1,427,202
+7/22    11,532   3,996,282                          27,636   2,280,198    15,414   2,373,882    49,464   1,476,666
+7/23     4,428   4,000,710                          33,528   2,313,726     9,816   2,383,698    51,234   1,527,900
+7/24    11,844   4,012,554                          25,854   2,339,580     6,030   2,389,728    62,778   1,590,678
+7/25     9,288   4,021,842                          17,748   2,357,328                          36,834   1,627,512
+7/26     5,946   4,027,788                          14,742   2,372,070                          38,442   1,665,954
+7/27     3,180   4,030,968                          10,992   2,383,062                          41,394   1,707,348
+7/28                                                 3,456   2,386,518                          38,592   1,745,940
+
+
+
+
+                                                       32
+
+
+Table 17.–Daily sockeye salmon escapement tower counts by river system, Bristol Bay westside, 2020.
+               Wood River                       Igushik River                   Togiak River
+ Date        Daily          Cum.                Daily         Cum.              Daily        Cum.
+ 6/17        6,900          6,900
+ 6/18        6,990         13,890
+ 6/19        5,352         19,242
+ 6/20        4,866         24,108
+ 6/21       13,260         37,368
+ 6/22       11,022         48,390
+ 6/23       10,500         58,890                426           426
+ 6/24       67,884        126,774              2,268         2,694
+ 6/25       41,778        168,552              3,336         6,030
+ 6/26       50,562        219,114              4,302        10,332
+ 6/27       38,280        257,394              1,128        11,460
+ 6/28       39,414        296,808              4,428        15,888
+ 6/29       37,998        334,806              3,984        19,872
+ 6/30       49,398        384,204              4,266        24,138
+  7/1       48,780        432,984              6,522        30,660
+  7/2       49,410        482,394              3,570        34,230
+  7/3       45,426        527,820              3,396        37,626
+  7/4       27,054        554,874              3,636        41,262                 24          24
+  7/5       12,498        567,372              3,516        44,778                762         786
+  7/6       37,614        604,986              1,410        46,188                822       1,608
+  7/7      127,770        732,756              1,764        47,952              1,416       3,024
+  7/8      246,228        978,984                882        48,834                864       3,888
+  7/9      270,660      1,249,644              5,106        53,940              2,472       6,360
+ 7/10      193,950      1,443,594             19,026        72,966              2,928       9,288
+ 7/11      137,496      1,581,090             21,084        94,050              1,902      11,190
+ 7/12      113,328      1,694,418             21,828       115,878              2,838      14,028
+ 7/13      110,400      1,804,818             28,980       144,858              4,092      18,120
+ 7/14      111,972      1,916,790             26,340       171,198              6,276      24,396
+ 7/15       72,942      1,989,732             15,984       187,182              7,734      32,130
+ 7/16       66,246      2,055,978             23,526       210,708             10,920      43,050
+ 7/17       37,680      2,093,658             22,140       232,848              9,018      52,068
+ 7/18       24,024      2,117,682             13,926       246,774              5,988      58,056
+ 7/19       29,178      2,146,860             14,916       261,690              5,844      63,900
+ 7/20       27,570      2,174,430             11,610       273,300              6,666      70,566
+ 7/21       24,498      2,198,928              6,984       280,284             11,442      82,008
+                                           -continued-
+
+
+
+
+                                              50
+
+

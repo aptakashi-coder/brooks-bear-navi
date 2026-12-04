@@ -1,0 +1,352 @@
+### FMR18-11
+Fishery Management Report No. 18-11
+
+
+
+2017 Bristol Bay Area Annual Management Report
+
+
+by
+Travis Elison
+Paul Salomone
+Tim Sands
+Greg Buck
+Katie Sechrist
+and
+David Koster
+
+
+
+
+                                     May 2018
+Alaska Department of Fish and Game              Divisions of Sport Fish and Commercial Fisheries
+                                           Symbols and Abbreviations
+The following symbols and abbreviations, and others approved for the Système International d'Unités (SI), are used
+without definition in the following reports by the Divisions of Sport Fish and of Commercial Fisheries: Fishery
+Manuscripts, Fishery Data Series Reports, Fishery Management Reports, and Special Publications. All others,
+including deviations from definitions listed below, are noted in the text at first mention, as well as in the titles or
+footnotes of tables, and in figure or figure captions.
+Weights and measures (metric)            General                                         Mathematics, statistics
+centimeter                       cm      Alaska Administrative                           all standard mathematical
+deciliter                        dL         Code                     AAC                    signs, symbols and
+gram                             g       all commonly accepted                              abbreviations
+hectare                          ha         abbreviations            e.g., Mr., Mrs.,    alternate hypothesis             HA
+kilogram                      
+### Naknek daily tables
+                                      TABLE OF CONTENTS (Continued)
+                                                                                                                                                                         Page
+TABLES AND FIGURES ........................................................................................................................................... 27
+APPENDIX A: SALMON ........................................................................................................................................... 65
+APPENDIX B: HERRING .......................................................................................................................................... 99
+APPENDIX C: 2016 BRISTOL BAY SALMON OUTLOOK ................................................................................. 107
+APPENDIX D: 2016 TOGIAK HERRING OUTLOOK .......................................................................................... 117
+
+
+
+
+                                                               LIST OF TABLES
+Table                                                                                                                                                                    Page
+     1      Comparison of inshore sockeye salmon forecast versus actual run, escapement goals versus actual
+            escapements, and projected versus actual commercial catch, by river system and district, in thousands
+            of fish, Bristol Bay, 2017. ............................................................................................................................. 28
+     2      Forecast of sockeye salmon returns by age class, river system, and district, in thousands of fish, Bristol
+            Bay, 2017. ..................................................................................................................................................... 29
+     3      Mean round weight, price per pound, and total exvessel value of the commercial salmon catch, Bristol
+            Bay, 2017. ..................................................................................................................................................... 29
+     4      Commercial salmon processors and buyers operating in Bristol Bay, 2017. ................................................ 30
+     5      Commercial salmon catch by district and species, in number of fish, Bristol Bay, 2017.............................. 31
+     6      Final daily and cumulative escapement estimates by species, Nushagak River sonar project, Bristol
+            Bay, 2017. ..................................................................................................................................................... 32
+     7      Daily sockeye salmon escapement tower counts by river system; east side Bristol Bay, 2017..................... 33
+     8      Commercial fishing emergency orders by period, district, and statistical area, Bristol Bay east side,
+            2017. .............................................................................................................................................................. 34
+     9      Commercial salmon catch by date and species, in numbers of fish, Naknek-Kvichak District, Bristol
+            Bay, 2017. ..................................................................................................................................................... 38
+    10      Daily district registration of drift gillnet permit holders by district, Bristol Bay, 2017. ............................... 40
+    11      Comparison of daily sockeye salmon escapement estimates by tower count, aerial survey estimate and
+            river test fishing enumeration methods, Kvichak River, Bristol Bay, 2017. ................................................. 41
+    12      Commercial salmon catch by date and species, in numbers of fish, Egegik District, Bristol Bay, 2017. ..... 42
+    13      Comparison of daily sockeye salmon escapement estimates by tower count and river test fishing
+            enumeration methods, Egegik River, Bristol Bay, 2017. .............................................................................. 45
+    14      Inshore run of sockeye salmon by age class, river system, and district, in thousands of fish, Bristol
+            Bay, 2017. ..................................................................................................................................................... 46
+    15      Commercial salmon catch by date and species, in numbers of fish, Ugashik District, Bristol Bay, 2017. ... 47
+    16      Comparison of daily sockeye salmon escapement estimates by tower count and river test fishing
+            enumeration methods, Ugashik River, Bristol Bay, 2017. ............................................................................ 49
+    17      Daily sockeye salmon escapement tower counts by river system, Bristol Bay west side, 2017.................... 50
+    18      Commercial salmon catch by date and species, in numbers of fish, Nushagak District, Bristol Bay,
+            2017. .............................................................................................................................................................. 52
+    19      Commercial fishing emergency orders, by district and statistical area, Bristol Bay west side, 2017. ........... 54
+    20      Commercial salmon catch by date and species, in numbers of fish, Togiak District, Bristol Bay, 2017. ..... 57
+    21      Commercial herring sac roe and spawn-on-kelp buyers in Togiak District, 2017. ....................................... 59
+    22      Daily observed estimates of spawn and herring by index area, in the Togiak District, 2017. ....................... 59
+    23      Emergency order commercial fishing periods for herring sac roe and spawn-on-kelp in the Togiak
+            District, 2017. ................................................................................................................................................ 60
+
+
+
+
+                                                                                       ii
+
+
+   Table 7.–Daily sockeye salmon escapement tower counts by river system; east side Bristol Bay, 2017.
+         Kvichak River         Naknek River          Alagnak River         Egegik River          Ugashik River
+Date     Daily      Cum.       Daily     Cum.        Daily      Cum.       Daily     Cum.        Daily      Cum.
+6/12
+6/13
+6/14
+6/15
+6/16
+6/17
+6/18                                                                      18,942      18,942
+6/19                           2,472       2,472                          25,878      44,820
+6/20                           1,590       4,062                          48,630      93,450
+6/21                           2,346       6,408                          27,612     121,062
+6/22       162         162     6,048      12,456                          11,934     132,996
+6/23       648         810     1,248      13,704                          11,532     144,528
+6/24       306       1,116     1,458      15,162                           8,466     152,994
+6/25       150       1,266     3,264      18,426                          13,362     166,356
+6/26       198       1,464       738      19,164                          22,830     189,186
+6/27       240       1,704    11,118      30,282                           6,858     196,044       114         114
+6/28       138       1,842    27,066      57,348     1,476       1,476     1,584     197,628        24         138
+6/29       702       2,544     5,838      63,186     1,620       3,096     2,850     200,478       282         420
+6/30     3,810       6,354     8,364      71,550       468       3,564    25,236     225,714       408         828
+7/1      2,088       8,442     1,734      73,284       540       4,104    11,160     236,874       348       1,176
+7/2         42       8,484    16,980      90,264       456       4,560    59,610     296,484       420       1,596
+7/3        162       8,646   473,586     563,850       294       4,854   296,460     592,944       480       2,076
+7/4     37,962      46,608   236,838     800,688   134,880     139,734   616,338   1,209,282       864       2,940
+7/5    339,570     386,178   110,082     910,770   293,886     433,620   506,004   1,715,286    14,790      17,730
+7/6    445,578     831,756    27,432     938,202   261,036     694,656   312,624   2,027,910   121,878     139,608
+7/7    292,896   1,124,652   144,726   1,082,928    37,572     732,228   130,398   2,158,308   144,756     284,364
+7/8     59,976   1,184,628    71,604   1,154,532   122,052     854,280    43,362   2,201,670    76,668     361,032
+7/9    113,604   1,298,232   129,840   1,284,372    61,800     916,080    43,290   2,244,960    36,060     397,092
+7/10    73,422   1,371,654    77,154   1,361,526    95,502   1,011,582    57,168   2,302,128    62,586     459,678
+7/11   227,838   1,599,492    92,178   1,453,704   184,170   1,195,752    65,118   2,367,246    85,218     544,896
+7/12   374,196   1,973,688    55,488   1,509,192   309,174   1,504,926    16,662   2,383,908    87,276     632,172
+7/13   190,740   2,164,428   103,140   1,612,332   120,378   1,625,304    14,808   2,398,716   118,842     751,014
+7/14   131,274   2,295,702    74,298   1,686,630    65,310   1,690,614   132,054   2,530,770   105,744     856,758
+7/15   140,490   2,436,192    35,154   1,721,784    73,764   1,764,378    22,380   2,553,150    62,868     919,626
+7/16    77,508   2,513,700    22,572   1,744,356    70,596   1,834,974    36,552   2,589,702    69,414     989,040
+7/17    53,502   2,567,202    22,104   1,766,460    28,884   1,863,858    11,280   2,600,982    44,832   1,033,872
+7/18    15,084   2,582,286    44,604   1,811,064    26,340   1,890,198                          48,456   1,082,328
+7/19    48,048   2,630,334    44,106   1,855,170    76,290   1,966,488                          27,372   1,109,700
+7/20    52,374   2,682,708     8,070   1,863,240    48,474   2,014,962                          16,854   1,126,554
+7/21    33,948   2,716,656     9,606   1,872,846    19,596   2,034,558                          23,802   1,150,356
+7/22     9,306   2,725,962    27,126   1,899,972     7,266   2,041,824                          12,714   1,163,070
+7/23     4,668   2,730,630                                                                       9,546   1,172,616
+7/24    80,076   2,810,706                                                                       7,524   1,180,140
+7/25   151,470   2,962,176                                                                       6,306   1,186,446
+7/26   113,058   3,075,234
+7/27    49,320   3,124,554
+7/28    19,422   3,143,976
+7/29    12,054   3,156,030
+7/30     7,374   3,163,404
+
+
+
+                                                       33
+
+
+   Table 11.–Comparison of daily sockeye salmon escapement estimates by tower count,
+aerial survey estimate and river test fishing enumeration methods, Kvichak River, Bristol
+Bay, 2017.
+              Tower Count                                           River Test Fishing
+                                            Fish per               Index Points Cumulative          Estimated
+    Date     Daily        Cum.             Index Pt.a        Daily        Cum. Escapement          River Fish b
+    6/22       162          162
+    6/23       648          810                  140             3           3             382
+    6/24       306        1,116                  140             3           5             750
+    6/25       150        1,266                  140             0           5             750
+    6/26       198        1,464                  140             3           8           1,132
+    6/27       240        1,704                  140             0           8           1,132
+    6/28       138        1,842                  140            29          37           5,249
+    6/29       702        2,544                  140            36          74          10,294
+    6/30     3,810        6,354                  140             0          74          10,294
+    7/01     2,088        8,442                  140             0          74          10,294
+    7/02        42        8,484                  140             6          79          11,083
+    7/03       162        8,646                  225         1,283       1,362         306,558        300,000
+    7/04    37,962       46,608                  165         1,963       3,326         548,741        500,000
+    7/05   339,570      386,178                  200         2,192       5,518       1,103,530        650,000
+    7/06   445,578      831,756                  173           179       5,697         985,514        150,000
+    7/07   292,896    1,124,652                  200           483       6,179       1,235,883        100,000
+    7/08    59,976    1,184,628                  200           883       7,062       1,412,429        250,000
+    7/09   113,604    1,298,232                  197           831       7,893       1,554,979        250,000
+    7/10    73,422    1,371,654                  181         4,695      12,588       2,278,462        900,000
+    7/11   227,838    1,599,492                  173         1,842      14,431       2,496,502        900,000
+    7/12   374,196    1,973,688                  171           626      15,057       2,574,664        600,000
+    7/13   190,740    2,164,428                  151           269      15,326       2,314,228        150,000
+    7/14   131,274    2,295,702                  150           490      15,816       2,372,331        100,000
+    7/15   140,490    2,436,192
+    7/16    77,508    2,513,700
+    7/17    53,502    2,567,202
+    7/18    15,084    2,582,286
+    7/19    48,048    2,630,334
+    7/20    52,374    2,682,708
+    7/21    33,948    2,716,656
+    7/22     9,306    2,725,962
+    7/23     4,668    2,730,630
+    7/24    80,076    2,810,706
+    7/25   151,470    2,962,176
+    7/26   113,058    3,075,234
+    7/27    49,320    3,124,554
+    7/28    19,422    3,143,976
+    7/29    12,054    3,156,030
+    7/30     7,374    3,163,404
+a   The FPI used to estimate the daily ERFs prior to using lag time relationships was calculated using the 5-year
+    average of median FPIs. This method was used through July 2 when FPIs were based on lag time relationships.
+b   Estimated river fish (ERF) was based on the river test fishery cumulative escapement estimate less the
+    cumulative tower count. On occasion, ADF&G staff adjusted the ERF based on catchability and other factors.
+
+
+
+
+                                                        41
+
+
+   Table 13.–Comparison of daily sockeye salmon escapement estimates by tower
+count and river test fishing enumeration methods, Egegik River, Bristol Bay, 2017.
+             Tower Count                                    River Test Fishing
+                                                                           Estimated
+                                       Fish per          Index Points    Cumulative         Estimated
+Date        Daily         Cum.        Index Pt.a        Daily    Cum. Escapement           River Fish b
+6/17                                         50         1,027   1,027         52,000           52,000
+6/18      18,942        18,942               50           712   1,739         89,000           37,000
+6/19      25,878        44,820               50           515   2,254        115,000           26,000
+6/20      48,630        93,450               50         1,169   3,423        173,000           58,000
+6/21      27,612       121,062               50           292   3,715        188,000           15,000
+6/22      11,934       132,996               50           218   3,933        199,000           11,000
+6/23      11,532       144,528              154           130   4,063        219,000           20,000
+6/24       8,466       152,994              267            75   4,138        239,000           20,000
+6/25      13,362       166,356               90           500   4,638        284,000           45,000
+6/26      22,830       189,186              273           110   4,748        314,000           30,000
+6/27       6,858       196,044               68           219   4,967        329,000           15,000
+6/28       1,584       197,628               71           210   5,177        344,000           15,000
+6/29       2,850       200,478               96           467   5,644        389,000           45,000
+6/30      25,236       225,714              102           246   5,890        414,000           25,000
+7/1       11,160       236,874              101           199   6,089        434,000           20,000
+7/2       59,610       296,484               21         7,223 13,312         584,000          150,000
+7/3      296,460       592,944               30         5,055 18,367         734,000          150,000
+7/4      616,338     1,209,282              177         3,381 21,748       1,334,000          600,000
+7/5      506,004     1,715,286              153         2,615 24,363       1,734,000          400,000
+7/6      312,624     2,027,910              160         1,247 25,610       1,934,000          200,000
+7/7      130,398     2,158,308              554           271 25,881       2,084,000          150,000
+7/8       43,362     2,201,670
+7/9       43,290     2,244,960
+7/10      57,168     2,302,128
+7/11      65,118     2,367,246
+7/12      16,662     2,383,908
+7/13      14,808     2,398,716
+7/14     132,054     2,530,770
+7/15      22,380     2,553,150
+7/16      36,552     2,589,702
+7/17      11,280     2,600,982
+a   The FPI used to estimate the daily ERFs prior to using lag time relationships was calculated using the
+    2012–2016 mean of median FPIs. This method was used Until June 23 when FPIs were based on lag
+    time relationships.
+b   Estimated river fish (ERF) was based on the river test fishery cumulative escapement estimate less the
+    cumulative tower count. On occasion, ADF&G staff adjusted the ERF based on catchability and other
+    factors.
+
+
+
+
+                                                   45
+
+
+    Table 16.–Comparison of daily sockeye salmon escapement estimates by tower count and river test
+fishing enumeration methods, Ugashik River, Bristol Bay, 2017.
+                  Tower Count                                                River Test Fishing
+                                                                                           Estimated
+                                                        Fish per      Index Points        Cumulative          Estimated
+Date             Daily          Cum.                    Index Pt.a   Daily    Cum.       Escapement          River Fish b
+6/25                                                          135       74       74           10,000             10,000
+6/26                                                          182       55      129           20,000             10,000
+6/27              114            114                          385       39      168           35,000             15,000
+6/28               24            138                          323       31      199           45,000             10,000
+6/29              282            420                          175       57      256           55,000             10,000
+6/30              408            828                          130       77      333           65,000             10,000
+7/1               348          1,176                          222       45      378           75,000             10,000
+7/2               420          1,596                          217       46      424           85,000             10,000
+7/3               480          2,076                          219      114      538          110,000             25,000
+7/4               864          2,940                          146    1,711    2,249          360,000            250,000
+7/5            14,790         17,730                          106    2,841    5,090          660,000            300,000
+7/6           121,878        139,608                           73    2,741    7,831          860,000            200,000
+7/7           144,756        284,364                          182    1,097    8,928        1,060,000            200,000
+7/8            76,668        361,032                          171    1,168 10,096          1,260,000            200,000
+7/9            36,060        397,092                          140    2,138 12,234          1,560,000            300,000
+7/10           62,586        459,678                          124    2,425 14,659          1,860,000            300,000
+7/11           85,218        544,896                           80    2,490 17,149          2,060,000            200,000
+7/12           87,276        632,172                          106    1,884 19,033          2,260,000            200,000
+7/13          118,842        751,014                           77    1,949 20,982          2,410,000            150,000
+7/14          105,744        856,758                          118    1,276 22,258          2,560,000            150,000
+7/15           62,868        919,626                          134      748 23,006          2,660,000            100,000
+7/16           69,414        989,040                          133      750 23,756          2,760,000            100,000
+7/17           44,832      1,033,872                                   201 23,957                               -
+7/18           48,456      1,082,328
+7/19           27,372      1,109,700
+7/20           16,854      1,126,554
+7/21           23,802      1,150,356
+7/22           12,714      1,163,070
+7/23            9,546      1,172,616
+7/24            7,524      1,180,140
+7/25            6,306      1,186,446
+Note: Blank cells represent days when no data were collected.
+a The FPI used to estimate the daily ERFs prior to using lag time relationships was calculated using the 2012–2016 mean of
+
+  median FPIs. This method was used until June 22 when FPIs were based on lag time relationships.
+b Estimated river fish (ERF) was based on the river test fishery cumulative escapement estimate less the cumulative tower
+
+  count. On occasion, ADF&G staff adjusted the ERF based on catchability and other factors.
+
+
+
+
+                                                           49
+
+
+   Table 17.–Daily sockeye salmon escapement tower counts by river system, Bristol Bay west side,
+2017.
+                   Wood River                    Igushik River                 Togiak River
+   Date          Daily          Cum.           Daily               Cum.       Daily         Cum.
+   6/18         11,790         11,790
+   6/19         38,460         50,250
+   6/20         44,592         94,842
+   6/21         62,934        157,776
+   6/22        146,310        304,086
+   6/23        202,920        507,006
+   6/24        142,830        649,836         11,904              11,904
+   6/25        103,566        753,402         16,638              28,542
+   6/26         33,546        786,948         20,172              48,714
+   6/27        136,320        923,268         11,304              60,018
+   6/28         54,054        977,322         12,504              72,522
+   6/29         47,424     1,024,746          13,386              85,908
+   6/30        107,844     1,132,590          13,656              99,564
+    7/1         49,908     1,182,498          11,250             110,814
+    7/2         39,576     1,222,074          11,586             122,400      1,068         1,068
+    7/3         30,828     1,252,902          10,194             132,594        672         1,740
+    7/4        256,638     1,509,540          12,168             144,762      2,250         3,990
+    7/5        381,366     1,890,906          11,616             156,378      2,082         6,072
+    7/6        396,816     2,287,722          22,110             178,488      2,160         8,232
+    7/7        257,412     2,545,134          44,394             222,882      2,574        10,806
+    7/8        209,868     2,755,002          33,612             256,494      1,848        12,654
+    7/9        183,624     2,938,626          30,096             286,590      3,180        15,834
+   7/10        227,628     3,166,254          27,072             313,662      2,832        18,666
+   7/11        210,858     3,377,112          36,972             350,634      4,524        23,190
+   7/12        175,518     3,552,630          34,554             385,188      4,704        27,894
+   7/13        191,622     3,744,252          25,812             411,000      6,726        34,620
+   7/14        103,662     3,847,914          19,590             430,590      5,700        40,320
+   7/15         69,420     3,917,334          14,238             444,828      2,448        42,768
+   7/16        103,014     4,020,348          16,572             461,400      2,424        45,192
+   7/17         63,462     4,083,810          19,476             480,876      3,192        48,384
+   7/18         48,198     4,132,008          14,418             495,294      2,850        51,234
+   7/19         34,242     4,166,250          17,454             512,748      2,796        54,030
+   7/20         54,248     4,220,498          18,870             531,618      8,508        62,538
+   7/21         53,726     4,274,224          15,606             547,224      7,986        70,524
+                                           -continued-
+
+
+
+
+                                               50
+
+
