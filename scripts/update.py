@@ -3,18 +3,22 @@
 GitHub Actions から毎日実行される。
 - 6/10〜8/5: ADF&G Bristol Bay Daily Salmon Run Summary から Naknek River の日別遡上数
 - 11/1〜12/31: NOAA ERSST v5 (ERDDAP) から ベーリング海南東部の9〜10月の水温
+- 11/1〜12/31: ADF&G の翌年ブリストル湾ベニザケ予測(PDF)から Naknek River の回帰数
 取れなかったときは何も書き換えず終わる(ページは前回の値のまま)。
 """
 import datetime as dt
 import json
 import pathlib
 import re
+import subprocess
+import tempfile
 import sys
 import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "data.json"
+SALMON = "https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.salmon"
 ADFG = "https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.harvestsummary"
 ERDDAP = ("https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.csv?"
           "sst[({y}-09-01):1:({y}-10-01)][(0.0)][(54):1:(60)][(190):1:(200)]")
@@ -95,6 +99,39 @@ def update_sst(data, today):
     return True
 
 
+def update_fc(data, today):
+    """ADF&G の翌年予測のうち Naknek の回帰数（Total, 百万尾）を fc に入れる。すでにあれば触らない。"""
+    if today.month < 11:
+        return False
+    y = today.year + 1
+    if str(y) in data.get("fc", {}):
+        return False
+    page = get(SALMON)
+    m = re.search(r'href="([^"]+\.pdf)"[^>]*>\s*%d Bristol Bay Sockeye Salmon Forecast' % y, page)
+    if not m:
+        print(f"ADF&G {y} forecast not published yet")
+        return False
+    url = urllib.parse.urljoin(SALMON, m.group(1))
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as r, tempfile.TemporaryDirectory() as td:
+        pdf = pathlib.Path(td) / "f.pdf"
+        pdf.write_bytes(r.read())
+        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    # 例: "Naknek   1.01  0.66  1.58  0.43  3.67  1.10 ..."（年齢別4つの次が合計）
+    m = re.search(r"^\s*Naknek\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", text, re.M)
+    if not m or "Millions of Sockeye" not in text:
+        print("Naknek line not found in", url)
+        return False
+    total = float(m.group(5))
+    if not 0.3 <= total <= 30:
+        print("Naknek total out of range:", total)
+        return False
+    data.setdefault("fc", {})[str(y)] = round(total * 1e6)
+    data.setdefault("fc_note", {})[str(y)] = "ADF&G公式予測（自動取得）"
+    print(f"ADF&G forecast {y}: Naknek {total} million ({url})")
+    return True
+
+
 def set_row(data, y, **kw):
     rows = data["rows"]
     for r in rows:
@@ -113,7 +150,7 @@ def main():
     today = dt.datetime.now(AK).date()
     data = json.loads(DATA.read_text(encoding="utf-8"))
     changed = False
-    for fn in (update_season, update_sst):
+    for fn in (update_season, update_sst, update_fc):
         try:
             changed |= fn(data, today)
         except Exception as e:

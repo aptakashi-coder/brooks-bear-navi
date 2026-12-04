@@ -2,8 +2,16 @@ name: データの自動更新
 
 on:
   schedule:
-    # 毎日 アラスカ時間 20:17（UTC 05:17）。データがない時期は何も変わらずに終わる
-    - cron: "17 5 * * *"
+    # 時刻はすべて アラスカ時間 20:17（UTC 05:17 = 前日のアラスカ時間）
+    # 6/20〜7/31 は毎日（シーズン速報）
+    - cron: "17 5 21-30 6 *"
+    - cron: "17 5 * 7 *"
+    # 8/1・8/15（シーズンの確定値）
+    - cron: "17 5 2,16 8 *"
+    # 11/1・11/15・12/1・12/15（秋の水温、ADF&G の翌年予測）
+    - cron: "17 5 2,16 11,12 *"
+    # 4/1（念のための確認）
+    - cron: "17 5 2 4 *"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: PDFを読む道具を入れる
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: 公開データを取りに行く
         run: python scripts/update.py
       - name: 変わっていれば保存
