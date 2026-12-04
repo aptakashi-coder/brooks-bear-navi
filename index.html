@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ブルックス川 クマ観察ナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference sheet in the style of the user's glacier database
+   IDEA a ranger's season planner: the season drawn as one strip, fish curve + bear windows
+   PICTURE season chart Jun–Oct: forecast sockeye passage at the falls, July and September bear windows
+   COLOUR user's palette: slate ground, white cards, glacial sky #0284C7 lead, teal for September, rose for warnings, amber notes
+   TYPE Noto Sans JP throughout (user's file)
+   LAYOUT sticky header + section nav; first card = verdict figures + season chart; stacked cards below */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0b1220);--card:light-dark(#FFFFFF,#111a2b);--soft:light-dark(#F1F5F9,#172235);--line:light-dark(#E2E8F0,#26344d);--ink:light-dark(#0F172A,#E2E8F0);--mut:light-dark(#475569,#A3B1C6);--faint:light-dark(#94A3B8,#6B7A90);--sky:light-dark(#0284C7,#38BDF8);--skyS:light-dark(#E0F2FE,#0c2a40);--skyB:light-dark(#BAE6FD,#164e6e);--teal:light-dark(#0D9488,#2DD4BF);--tealS:light-dark(#F0FDFA,#0b2b2a);--tealB:light-dark(#99F6E4,#145c55);--rose:light-dark(#E11D48,#FB7185);--roseS:light-dark(#FFF1F2,#3a1520);--amb:light-dark(#B45309,#FBBF24);--ambS:light-dark(#FFFBEB,#2d2210);--ambB:light-dark(#FCD34D,#6b5216);--ind:light-dark(#4F46E5,#A5B4FC);--indS:light-dark(#EEF2FF,#1c1f45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--sky)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:6}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;padding-block:12px 6px}
+.tag{display:inline-block;padding:1px 8px;font-size:12px;font-weight:700;background:var(--skyS);color:var(--sky);border-radius:4px}
+.loc{font-size:13px;color:var(--mut);margin-left:6px}
+h1{font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:4px 0 0;letter-spacing:-.01em}
+nav{display:flex;gap:22px;overflow-x:auto;font-size:14px;border-top:1px solid var(--line)}
+nav a{flex:none;padding:9px 0;color:var(--mut);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--sky);border-bottom-color:var(--sky);font-weight:700}
+main{padding-block:24px 40px;display:grid;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);scroll-margin-top:120px}
+h2{font-size:18px;margin:0;display:flex;gap:8px;align-items:baseline;line-height:1.45}
+h2 .sq{color:var(--sky);font-size:13px}
+h3{font-size:15px;margin:0 0 6px}
+.lead{color:var(--mut);margin:8px 0 0;max-width:78ch}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.tile{border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:var(--soft)}
+.tile .k{font-size:13px;font-weight:500;color:var(--mut)}
+.tile .v{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.25;margin-top:2px}
+.tile .v small{font-size:14px;font-weight:400;color:var(--mut)}
+.tile .s{font-size:13px;margin-top:6px;color:var(--mut)}
+.t-sky{background:var(--skyS);border-color:var(--skyB)}.t-sky .k,.t-sky .v{color:var(--sky)}
+.t-teal{background:var(--tealS);border-color:var(--tealB)}.t-teal .k,.t-teal .v{color:var(--teal)}
+.t-ind{background:var(--indS);border-color:color-mix(in srgb,var(--ind) 35%,transparent)}.t-ind .k,.t-ind .v{color:var(--ind)}
+.box{border:1px solid var(--line);border-radius:10px;padding:16px}
+.note{border:1px solid var(--ambB);background:var(--ambS);border-radius:10px;padding:14px 16px}
+.note h3{color:var(--amb)}
+.warn{border:1px solid color-mix(in srgb,var(--rose) 40%,transparent);background:var(--roseS);border-radius:10px;padding:14px 16px}
+.warn h3{color:var(--rose)}
+ul.why{margin:6px 0 0;padding-left:1.2em}ul.why li{margin:4px 0}
+.fig{position:relative;height:330px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{height:280px}
+svg text{font-size:12px;fill:var(--mut);font-family:inherit}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14px}
+.ctrl label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:200px;accent-color:var(--sky)}
+select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pill{font-weight:700;color:var(--sky);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--teal);font-weight:700}.bad{color:var(--rose);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.cyc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;margin-top:12px}
+.cyc .no{font-weight:700;color:var(--sky);white-space:nowrap}
+.links li{margin:8px 0}
+footer{background:#0F172A;color:#94A3B8;font-size:13px;padding-block:22px}
+footer .wrap{display:grid;gap:6px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.fig{height:300px}nav{gap:16px}}
+
+.inp{width:100%;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow"><div><span class="tag" id="tagYear">2027年シーズン試算</span><span class="loc">アラスカ州 カトマイ国立公園 ブルックス川・ブルックス滝</span>
+  <h1>ブルックス川 クマ観察ナビ：サケの遡上時期からヒグマのピークを読む</h1></div></div>
+  <nav id="nav"><a href="#s0" class="on">使いどころ</a><a href="#s1">1. おすすめ時期</a><a href="#s2">2. 答え合わせ</a><a href="#s3">3. 改善記録</a><a href="#s4">4. 9月とギンザケ</a><a href="#s5">5. クマの移動</a><a href="#s6">6. 自動更新</a><a href="#s7">7. もっと調べる</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="s0" class="card" style="border-color:var(--skyB)">
+  <h2><span class="sq">■</span>このツールの使いどころ</h2>
+  <p class="lead" style="color:var(--ink)">カトマイ国立公園のブルックス川で、ヒグマを見に行く時期を選ぶためのツールです。ベニザケが滝を登る7月と、産卵後のサケをクマが食べに戻る9月について、来年いつごろが山になりそうかを、過去のデータと研究にもとづく計算式で示します。<strong>強いのは「時期」の予測</strong>で、過去の試算では外れは平均2日ほどでした。「数」は3割ほど外れることがあるため、目安として見てください。</p>
+  <p class="lead" style="color:var(--ink)">ページを開くだけで使えます。最新の遡上数や海水温は自動で取り込まれ、予測も自動で新しくなります。</p>
+  <div class="grid4" style="margin-top:14px">
+    <div class="tile"><div class="k">12月ごろ</div><div class="s" style="color:var(--ink)">翌年の旅行の日程を決める。秋の海水温とADF&amp;Gの公式予測（11月発表）が入った確定版を見る。</div></div>
+    <div class="tile"><div class="k">7月（シーズン中）</div><div class="s" style="color:var(--ink)">毎日の遡上数が自動で入り、その年が早いか遅いかが「シーズン速報」で分かる。</div></div>
+    <div class="tile"><div class="k">8月ごろ</div><div class="s" style="color:var(--ink)">その年の実測で答え合わせと式の作り直しが自動で行われ、翌年の仮の予測が出る（時期は平年値と直近25年の平均から）。</div></div>
+    <div class="tile"><div class="k">11月〜12月</div><div class="s" style="color:var(--ink)">秋の海水温が自動で入り、仮の予測が確定版になる。</div></div>
+  </div>
+</section>
+
+<section id="s1" class="card">
+  <h2><span class="sq">■</span>1. <span class="yT">2027</span>年、ヒグマを見に行くならいつか</h2>
+  <p class="lead">7月の山は<strong>ベニザケが滝を登る時期</strong>、9月の山は<strong>産卵を終えて弱った・死んだベニザケ</strong>をクマが食べに戻る時期です。サケの遡上の中心日は毎年ほぼ同じ時期に来るため、時期の予測は数の予測よりずっと当たりやすいことが、過去の試算で分かりました。</p>
+  <div id="status" class="note" style="margin-top:14px" hidden></div>
+  <div class="grid4">
+    <div class="tile t-sky"><div class="k">7月の山（滝でサケを捕るクマ）</div><div class="v" id="vJul">–</div><div class="s" id="sJul"></div></div>
+    <div class="tile"><div class="k">8月（谷間）</div><div class="v">8月上旬〜中旬 <small>少なめ</small></div><div class="s">クマは周りの小さな川へ散り、川にクマがいない日もある（NPS）</div></div>
+    <div class="tile t-teal"><div class="k">9月の山（産卵後のサケを食べるクマ）</div><div class="v">9月上旬〜下旬</div><div class="s">死んだサケは下流部に集まる。滝より川の下流で見やすい</div></div>
+    <div class="tile t-ind"><div class="k">ブルックス滝を通るベニザケ</div><div class="v" id="vFish">–</div><div class="s" id="sFish"></div></div>
+  </div>
+
+  <div class="ctrl">
+    <label for="sst">前年9〜10月のベーリング海南東部の水温 <input id="sst" type="range" min="7" max="11" step="0.01" value="9.14"> <span class="pill" id="sstv"></span></label>
+    <label for="scn">周りの川の様子（目安）<select id="scn"><option value="0">ふつう（基準）</option><option value="1">周りの川にサケが多い年</option><option value="-1">周りの川にサケが少ない年</option></select></label>
+    <button id="reset" type="button">データの値に戻す</button>
+  </div>
+  <div class="fig" id="figSeason"></div>
+  <div class="legend"><span><i style="background:var(--sky)"></i>ブルックス滝を通るベニザケ（1日あたりの目安）</span><span><i style="background:var(--skyB)"></i>時期が前後3日ずれた場合の幅</span><span><i style="background:var(--sky);opacity:.3"></i>7月のクマの山</span><span><i style="background:var(--teal);opacity:.3"></i>9月のクマの山</span></div>
+
+  <div class="grid2">
+    <div class="box"><h3>こう判断した理由（わかりやすく）</h3>
+      <ul class="why">
+        <li>ナクネク川の計数塔では、遡上の半分が通る日が<strong>例年<span id="wMid"></span>ごろ</strong>です（データのある<span id="wN"></span>年分）。年ごとのずれは標準で±<span id="wSd"></span>日しかありません。</li>
+        <li>計数塔からブルックス川まではおよそ<strong>2日</strong>（NPS）。今年の予測では滝のサケが一番多いのは<strong id="wPeak"></strong>ごろです。</li>
+        <li>クマは魚が増えてから集まり、遅れて来るサケも狙って残るため、クマの山は魚の山より数日遅れます。NPSも「最も多くのクマが見られるのは7月中旬」としています。</li>
+        <li>前年秋のベーリング海は直近25年の平均より<strong id="wSst"></strong>。暖かい秋の翌年は遡上が少し遅れる傾向があるため、平年より<strong id="whyShift"></strong>に見ています。</li>
+        <li>9月は、8月中旬から11月初めまで続く産卵のあと、弱って流れてくるサケが目当てです。時期は毎年ほぼ同じで、量はその年に川に入ったサケの数で決まります。<span id="wSep"></span></li>
+      </ul></div>
+    <div class="note"><h3>この時期をすすめる確からしさ</h3>
+      <p style="margin:6px 0 0">実測値を伏せて過去<span id="hN"></span>年分を試算すると、遡上の中心日の外れは<strong>平均<span id="hMae"></span>日</strong>、<strong><span id="hIn3"></span>%の年で3日以内</strong>に収まりました。</p>
+      <p style="margin:8px 0 0">一方、<strong>数</strong>は平均で約3割外れます。数が少ない年は滝のサケの密度が低く、クマが早めに周りの川へ移る可能性があります。旅行は<strong id="core"></strong>を含む日程にすると外れにくくなります。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--mut)">クマの数を毎日数えた公開データは見つからなかったため、クマの山はサケのデータとNPSの記述から推定しています。</p></div>
+  </div>
+</section>
+
+<section id="s2" class="card">
+  <h2><span class="sq">■</span>2. <span class="yC">2026</span>年の答え合わせ：実測を使わずに試算した結果と実際</h2>
+  <p class="lead"><span class="yC">2026</span>年の実測値を一切使わず、それより前のデータだけで予測し、シーズン後の実際の数字と比べています。新しい年のデータを入れると、ここは自動でその年に切り替わります。</p>
+  <div class="grid2">
+    <div>
+      <div class="fig sm" id="figChk"></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>実際（ナクネク川計数塔）</span><span><i style="background:var(--sky)"></i>このツールの試算</span><span><i style="background:var(--faint)"></i>平年値だけの場合</span></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>項目</th><th class="n">試算</th><th class="n">実際</th><th class="n">ずれ</th></tr></thead>
+      <tbody id="tChk"></tbody>
+    </table>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 0">日付はナクネク川計数塔の通過日。ブルックス滝はおよそ2日後です。数の試算は、その年の回帰数の予測に、直近3年の「遡上に回った割合」をかけたものです。</p></div>
+  </div>
+</section>
+
+<section id="s3" class="card">
+  <h2><span class="sq">■</span>3. 試算の改善記録（PDCAサイクル）</h2>
+  <p class="lead">各年について「その年より前のデータだけ」で予測し、実際と比べる作業を1980〜2026年の42年分で繰り返しました（2017・2018・2020〜2022年は日別データが手に入らず除外）。誤差の原因を調べて式を直し、もう一度計算する流れを4回まわしています（2026年12月の作業）。</p>
+  <div class="grid2">
+    <div>
+      <div class="cyc">
+        <div class="no">1回目</div><div><strong>計画：</strong>過去すべての年の平均日をそのまま使う。<br><strong>結果：</strong>平均誤差 2.17日、3日以内 69%。<br><strong>原因：</strong>2014年（5日早い）、2015・2016・2019年（4〜7日遅い）を大きく外した。どれもベーリング海が異常に暖かかった時期。</div>
+        <div class="no">2回目</div><div><strong>改善案：</strong>春（5月）の海水温を入れる。研究では「暖かい春は遡上が早い」とされる。<br><strong>結果：</strong>平均誤差 2.28日で<span class="bad">悪化</span>。ナクネク川では春の水温との関係は弱い（相関 −0.2）。直近5〜10年の平均を使う案も悪化（2.25〜2.58日）。→ 不採用。</div>
+        <div class="no">3回目</div><div><strong>改善案：</strong>前年9〜10月の水温を使い、直近25年だけで式を作る（海の状態が1990年代以降に変わったため）。前年秋の値なので、12月の時点で予測できる。<br><strong>結果：</strong>平均誤差 2.14日、大外れを示す指標（RMSE）が2.72→2.51日に<span class="good">改善</span>。ただし2026年は2.5日遅すぎた。</div>
+        <div class="no">4回目</div><div><strong>改善案：</strong>水温の効果を半分に弱め、残り半分は直近25年の平均に寄せる（行き過ぎ防止）。<br><strong>結果：</strong>平均誤差 2.13日、3日以内 <span class="good">74%</span>、RMSE 2.58日。2026年のずれも1.4日に縮小。<strong>これを採用。</strong></div>
+      </div>
+      <div class="scroll" style="margin-top:14px"><table><thead><tr><th>数の予測（遡上数）</th><th class="n">平均誤差</th><th class="n">偏り</th></tr></thead><tbody>
+        <tr><td>A. 回帰数予測 × 過去20年の遡上割合</td><td class="n">49%</td><td class="n">+16%</td></tr>
+        <tr><td>B. 海水温入りの回帰数予測 × 同上</td><td class="n">33%</td><td class="n">+8%</td></tr>
+        <tr><td>C. Bに、直近3年の遡上割合を使う（採用）</td><td class="n good">29%</td><td class="n">+2%</td></tr>
+      </tbody></table><p style="font-size:13px;color:var(--mut);margin:6px 0 0">2001〜2026年で検証。漁の獲り方が年によって変わるため、直近の割合のほうが当たりました。</p></div>
+    </div>
+    <div>
+      <h3>遡上の中心日：試算（線）と実際（点）<span style="font-weight:400;color:var(--mut);font-size:13px">　入力したデータで自動計算</span></h3>
+      <div class="fig" id="figHind"></div>
+      <div class="legend"><span><i style="background:var(--sky)"></i>最終モデルの試算</span><span><i style="background:var(--ink)"></i>実際</span><span><i style="background:var(--rose)"></i>3日以上外れた年</span></div>
+      <div class="warn" style="margin-top:12px"><h3>まだ直せていない誤差</h3>
+        <ul class="why"><li><strong>海の異常高温の年</strong>（2014〜2016年、2019年）はどの式でも外れた。暑すぎると遡上の仕方そのものが変わる可能性がある。</li>
+        <li><strong>漁の開け閉め</strong>：計数塔の数は漁獲を逃れた魚なので、漁の日程で日別の山が動く。</li>
+        <li>2017〜2022年の日別データが欠けている。</li>
+        <li>クマの行動（5章）は、サケのデータでは説明できない。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="card">
+  <h2><span class="sq">■</span>4. 9月のピーク：ベニザケの産卵後期とギンザケ</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin:0">カトマイのクマ観察に「7月中旬」と「9月」の2つの山があるのはそのとおりです。ブルックス川の場合、9月の山の主な理由は<strong>産卵を終えて弱った・死んだベニザケ</strong>です。</p>
+      <ul class="why"><li>ベニザケはブルックス川、ナクネク湖、ブルックス湖で<strong>8月中旬〜11月初め</strong>に産卵し、その後死んで流れてきます（NPS）。</li>
+      <li>NPSは「9月はクマが死にかけたサケを探して多く集まる」と書いています。調査も「6〜7月」と「8月下旬〜10月」の2期で行われています。</li>
+      <li>2004〜2008年の記録では、確認された独立したクマは7月期が43〜70頭、9月〜10月初めが45〜59頭で、2つの山はほぼ同じ規模です（NPS資料）。</li></ul>
+    </div>
+    <div class="note"><h3>ギンザケを予測に入れなかった理由</h3>
+      <p style="margin:6px 0 0">ナクネク川本流にはギンザケが<strong>7月下旬〜9月上旬</strong>（ピークは8月中旬）に上ります（ADF&amp;Gの釣り情報）。ただし、</p>
+      <ul class="why"><li>ナクネク川のギンザケの数を数えた公開データがない。</li>
+      <li>NPSのブルックス川の資料はベニザケだけを扱い、ブルックスのギンザケには触れていない。</li>
+      <li>ピークが8月中旬で、9月のクマの山とは時期が合わない。</li></ul>
+      <p style="margin:8px 0 0">このため、ギンザケは<strong>ブルックス川の9月の山の主因としては扱わず</strong>、時期にも数にも加えていません。海岸部（ハロー湾など）や他の川ではギンザケが秋の重要なエサになる場所があり、カトマイ全体の話としては正しい見方です。</p></div>
+  </div>
+</section>
+
+<section id="s5" class="card">
+  <h2><span class="sq">■</span>5. クマが周りの川へ移動することと、予測の誤差</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin:0">これはサケの予測だけでは説明できない誤差の大事な原因です。資料から確認できたことは次のとおりです。</p>
+      <ul class="why"><li>7月下旬になるとクマは他の場所へ散り、8月は川にクマがいない日もある（NPS）。</li>
+      <li>理由は、サケが周りの何十もの小さな川（たとえばダンプリング・クリーク）に散り、<strong>魚が密集している小さな川のほうが捕りやすい</strong>から（NPS）。</li>
+      <li>ブルックス川で遡上が多く、少し遅い年は、クマが滝で長く漁をできる（NPS 2015年）。</li>
+      <li>海岸のジオグラフィック湾では、クマの活動の90%が7月下旬〜9月中旬に集中し、その川のサケの時期と一致する（NPS）。</li></ul>
+    </div>
+    <div>
+      <h3>このツールでの組み込み方</h3>
+      <div class="cyc">
+        <div class="no">① 幅で示す</div><div>7月の山の終わりと9月の山は、周りの川の状況で前後します。1章の「周りの川の様子」を切り替えると、山の終わりが±2日動きます。これは<strong>資料にもとづく目安で、数値による検証はまだしていません</strong>。</div>
+        <div class="no">② 割合の仮定を明記</div><div>ブルックス川の数は「ナクネク水系の約20%」（NPS）という仮定で出しています。この割合を毎年測ったデータはありません。</div>
+        <div class="no">③ 残った誤差に名前を付ける</div><div>実際にクマが多かった日とこのツールの予測を毎年比べ、サケで説明できない分を「クマの移動による可能性」として記録します。</div>
+      </div>
+      <div class="note" style="margin-top:12px"><h3>毎年のモニタリングでやること</h3><p style="margin:6px 0 0">explore.orgのブルックス滝ライブカメラで、7月と9月に1日1回同じ時刻のクマの頭数を記録します。数年分たまれば、「サケは多いのにクマが少ない年」を見分けられるようになります。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="card">
+  <h2><span class="sq">■</span>6. データの自動更新</h2>
+  <p class="lead">このページは、公開されているデータを自動で取りに行き、予測・答え合わせ・改善記録を計算し直します。見る人は何もする必要はありません。</p>
+  <div class="grid4">
+    <div class="tile"><div class="k">6月中旬〜8月上旬（毎日）</div><div class="s" style="color:var(--ink)">ADF&amp;Gが毎日発表するナクネク川の遡上数を取りに行き、1章に「シーズン速報」を出します。</div></div>
+    <div class="tile"><div class="k">8月上旬（シーズン終了後）</div><div class="s" style="color:var(--ink)">その年の実測で2章の答え合わせと式の作り直しが自動で行われ、翌年の仮の予測が出ます。</div></div>
+    <div class="tile"><div class="k">11月〜12月</div><div class="s" style="color:var(--ink)">NOAAの海水温（9〜10月）を取りに行き、翌年の時期の予測を確定版にします。</div></div>
+    <div class="tile"><div class="k">最終更新</div><div class="v" id="upd" style="font-size:20px">–</div><div class="s" id="updNote">データが取れなかった日は、前回の値のまま表示します。</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">ブルックス滝を通る数の予測に使う「翌年の回帰数の予測」は、ADF&amp;Gが11月に発表する数字を年に1回反映します。</p>
+</section>
+
+<section id="s7" class="card">
+  <h2><span class="sq">■</span>7. 原因と理由をもっと深く調べたい人へ</h2>
+  <div class="grid2">
+    <div><h3>見る順番のおすすめ</h3><ol class="why">
+      <li><strong>シーズン中の毎日の遡上数</strong>：ADF&amp;Gの「Bristol Bay Daily Salmon Run Summary」のNaknek River欄。7月1日までに例年の何%が通ったかで、早い年か遅い年かが分かります。</li>
+      <li><strong>来年の数の公式予測</strong>：ADF&amp;Gが毎年11月に出すブリストル湾ベニザケ予測。</li>
+      <li><strong>海の水温</strong>：NOAAのERSSTで、ベーリング海南東部の秋と春の水温。</li>
+      <li><strong>クマとサケの現場</strong>：NPSカトマイのブログと、explore.orgのライブカメラ。</li>
+      <li><strong>1958〜2011年の日別記録</strong>：ADF&amp;G Fish CountsのNaknek River。</li></ol></div>
+    <div><h3>出典・データ</h3><ul class="links" style="padding-left:1.1em;margin:0;font-size:14px">
+      <li><a href="https://www.adfg.alaska.gov/index.cfm?adfg=commercialbyareabristolbay.harvestsummary">ADF&amp;G Bristol Bay Daily Salmon Run Summary</a>（2023〜2026年の日別遡上）</li>
+      <li><a href="https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.home">ADF&amp;G Fish Counts</a>（Naknek River 1958〜2011年）</li>
+      <li><a href="https://knb.ecoinformatics.org/view/doi:10.5063/F1S46Q6M">KNB：ADF&amp;G 日別遡上データ</a>（2012〜2016年）</li>
+      <li><a href="https://home.nps.gov/articles/salmonswan.htm">NPS 南西アラスカのサケ調査</a>（2019年の中心日7月11日）</li>
+      <li><a href="https://www.nps.gov/katm/blogs/the-dynamics-of-the-brooks-river-sockeye.htm">NPS ブルックス川のベニザケ</a> ／ <a href="https://www.nps.gov/katm/blogs/how-we-feed-the-bears.htm">How We Feed the Bears</a></li>
+      <li><a href="https://nps.gov/katm/planyourvisit/upload/Bear-Viewing-at-Brooks-Camp.pdf">NPS ブルックス・キャンプのクマ観察</a> ／ <a href="https://www.nps.gov/katm/blogs/august-at-brooks-camp.htm">8月のブルックス</a> ／ <a href="https://home.nps.gov/katm/blogs/next-month-on-bearcam.htm">翌月のベアカム</a></li>
+      <li><a href="https://files.explore.org/files/Bears-of-Brooks-River-Aug-2012.pdf">Bears of Brooks River（2012）</a> ／ <a href="https://www.nps.gov/articles/aps-v10-i2-c5.htm">ジオグラフィック湾のクマの活動</a></li>
+      <li><a href="https://www.adfg.alaska.gov/Static-sf/fishing_reports/PDFs/2025BristolBaySummary.pdf">ADF&amp;G 2025年ブリストル湾釣り概況</a>（ナクネク川のギンザケ）</li>
+      <li><a href="https://www.adfg.alaska.gov/static/applications/dcfnewsrelease/1844150625.pdf">ADF&amp;G 2027年ベニザケ予測</a> ／ <a href="https://github.com/SOLV-Code/SalmonPrize_DataManagement">年齢別回帰数（SOLV）</a></li>
+      <li><a href="https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.html">NOAA ERSST v5</a></li></ul></div>
+  </div>
+</section>
+
+<section class="warn" style="padding:18px 20px">
+  <h3>ご利用にあたっての注意</h3>
+  <p style="margin:6px 0 0">このツールの結果は、<strong>研究論文と傾向、これまでのデータから出した計算式にすぎません</strong>。サケの遡上もクマの行動も自然現象で、天候・海の状態・漁の状況・クマ同士の関係などで毎年変わります。予測どおりにならない年は必ずあります。旅行の日程は、現地の最新情報（NPSカトマイ国立公園、ブルックス・キャンプ）もあわせて確認してください。<strong>結果は毎年の実測と照らし合わせてモニタリングし、式を見直していきます。</strong></p>
+</section>
+</main>
+
+<footer><div class="wrap"><div>ブルックス川 クマ観察ナビ ／ 初版 2026年12月4日 ／ 計算はすべてこのページの中で行われます</div><div>日付はすべて現地（アラスカ）時間。ブルックス川の数は「ナクネク川遡上の約20%」という仮定による推定値です。</div></div></footer>
+
+<script>
+{
+let BASE={"updated":"2026-12-04","rows":[[1958,35.0,35.7,36.9,39.8,44.3,8.94,null,null],[1959,32.6,34.5,40.5,42.1,43.8,8.18,null,null],[1960,30.8,35.2,37.0,41.1,45.9,7.94,null,null],[1961,32.0,32.5,38.2,41.7,43.8,8.12,null,null],[1962,29.7,34.0,34.7,35.6,36.5,7.8,null,null],[1963,29.2,32.2,34.7,37.6,40.9,7.63,1796531,905358],[1964,31.8,34.8,35.6,36.6,40.2,8.48,1943395,1349604],[1965,33.9,35.2,36.5,42.3,45.7,7.29,1222067,717798],[1966,32.5,34.4,35.6,36.7,38.0,8.04,2884786,1016445],[1967,26.6,28.4,30.6,34.8,39.1,7.7,1555050,755640],[1968,27.5,29.9,32.0,34.2,35.9,8.96,1822083,1023222],[1969,28.2,29.5,31.2,32.9,35.1,7.93,2641101,1331202],[1970,28.9,32.1,35.1,37.3,41.0,8.72,2689519,732502],[1971,36.4,37.8,38.9,40.2,41.8,8.0,3658033,935754],[1972,31.0,33.9,35.3,37.1,40.0,6.86,1468384,586518],[1973,30.7,34.8,36.6,38.1,42.9,6.79,684258,356676],[1974,28.3,29.9,32.2,34.2,35.7,7.64,1474643,1241058],[1975,30.4,34.0,35.1,36.5,40.4,8.33,3211149,2026686],[1976,31.6,32.7,35.9,39.2,40.3,7.45,3200600,1320750],[1977,26.8,28.6,30.9,33.6,39.8,7.82,2912820,1085856],[1978,29.5,34.1,35.5,37.4,41.3,8.76,2256809,813378],[1979,24.6,25.8,27.8,32.0,36.0,8.46,2826605,925362],[1980,27.3,28.5,30.0,33.3,38.0,8.88,5080050,2644698],[1981,29.0,29.9,33.2,37.7,38.6,7.72,8756831,1796220],[1982,29.3,30.0,34.0,37.8,46.2,9.09,4660805,1155552],[1983,26.9,28.6,34.2,40.2,42.9,7.33,3308264,888294],[1984,27.4,28.7,33.1,34.8,38.4,8.7,3876353,1242474],[1985,27.0,28.8,36.5,38.1,44.0,8.62,4237309,1849938],[1986,31.4,32.2,36.5,39.0,39.9,7.78,3991315,1977645],[1987,30.3,30.9,35.9,37.6,40.5,8.32,2319010,1061806],[1988,29.3,30.8,34.1,39.1,41.2,8.88,1962972,1037862],[1989,27.5,28.6,31.3,34.3,41.7,8.68,3669831,1161984],[1990,28.6,30.7,33.8,39.3,44.5,8.74,8300331,2092578],[1991,28.1,29.5,31.0,33.2,43.3,8.16,9754424,3578508],[1992,26.8,32.2,33.4,39.8,42.1,9.03,5222906,1606650],[1993,25.2,30.8,33.5,36.1,40.0,8.02,5577184,1535658],[1994,31.7,32.7,36.7,40.8,46.2,8.76,3700808,990810],[1995,24.8,29.0,35.2,38.7,44.3,8.33,3440141,1111140],[1996,24.9,29.1,33.1,37.6,44.1,9.14,4662460,1078098],[1997,30.8,34.4,36.9,38.9,42.4,8.3,1910810,1025664],[1998,31.3,32.9,35.1,38.6,41.7,8.98,2365116,1202172],[1999,29.3,31.4,34.4,41.3,44.6,8.26,4701483,1625364],[2000,24.7,29.2,38.5,40.6,41.7,7.78,3967486,1375488],[2001,24.0,28.0,31.1,34.5,38.0,8.16,5991184,1830000],[2002,25.3,27.5,30.3,33.9,37.0,8.62,2813597,1263918],[2003,24.6,27.5,31.0,33.5,39.3,8.98,4861853,1831170],[2004,27.1,29.5,35.2,38.9,42.3,9.94,4066709,1939674],[2005,28.2,30.6,34.7,39.4,43.6,8.66,8765371,2744622],[2006,26.4,31.5,35.7,38.7,43.2,8.98,5342241,1953228],[2007,27.4,30.5,36.3,40.0,41.7,8.73,8438491,2945304],[2008,28.8,32.2,34.1,38.5,41.3,8.12,9129940,2472690],[2009,24.1,28.2,32.3,37.0,39.3,8.25,4912919,1169466],[2010,27.4,30.4,35.5,38.0,41.1,8.35,5436897,1463928],[2011,26.3,28.0,32.9,42.0,43.5,8.23,5520113,1177074],[2012,25.9,28.7,33.2,37.1,42.7,8.11,3322918,900312],[2013,22.5,26.9,30.1,37.3,38.7,7.14,3074881,938160],[2014,23.1,26.2,28.8,34.5,39.9,8.28,5323139,1474428],[2015,27.7,32.8,39.1,43.4,47.1,10.05,6090439,1920954],[2016,29.8,32.5,38.8,44.6,48.5,9.48,5037024,1691910],[2017,null,null,null,null,null,11.1,5975665,1899972],[2018,null,null,null,null,null,8.94,6926059,2221152],[2019,null,null,41.0,null,null,10.0,8824530,2911470],[2020,null,null,null,null,null,10.36,10102211,4112160],[2021,null,null,null,null,null,9.45,7180305,2796534],[2022,null,null,null,null,null,8.95,6455406,1921296],[2023,30.4,33.4,36.1,43.4,45.5,8.43,6895356,1156206],[2024,33.2,34.3,36.6,44.3,45.6,8.8,3160468,926112],[2025,26.2,29.3,30.7,37.2,42.0,8.12,4853062,1042152],[2026,27.2,29.8,34.2,37.1,41.1,9.56,3900000,892326],[2027,null,null,null,null,null,9.14,null,null]],"daily":{"2023":{"pts":[[21,210],[22,78],[23,72],[24,48],[25,78],[26,33492],[27,42732],[28,12192],[29,16656],[30,2292],[31,18576],[32,5346],[33,79188],[34,195582],[35,75774],[36,85086],[37,85188],[38,12522],[39,3762],[40,22914],[41,110640],[42,16884],[43,10008],[44,85206],[45,97050],[46,57618],[47,20262],[48,12300],[49,9390],[50,24330],[51,20730]],"done":true},"2024":{"pts":[[21,48],[22,222],[23,96],[24,72],[25,3336],[26,66],[27,858],[28,900],[29,3126],[30,3630],[31,1854],[32,24066],[33,21648],[34,140640],[35,117978],[36,98376],[37,73014],[38,46776],[39,6180],[40,4356],[41,27966],[42,19806],[43,35736],[44,35214],[45,83718],[46,137334],[47,29172],[48,5874],[49,666],[50,1320],[51,2064]],"done":true},"2025":{"pts":[[18,66],[19,1950],[20,858],[21,1032],[22,7422],[23,47670],[24,17556],[25,10428],[26,9288],[27,41334],[28,20628],[29,34206],[30,221046],[31,145020],[32,25692],[33,17130],[34,2466],[35,55896],[36,45438],[37,67452],[38,38514],[39,25818],[40,18414],[41,33570],[42,49710],[43,19668],[44,14310],[45,17454],[46,8826],[47,20316],[48,10932],[49,2088],[50,2466],[51,7488]],"done":true},"2026":{"pts":[[20,36],[21,54],[22,60],[23,192],[24,804],[25,9828],[26,13236],[27,47832],[28,83136],[29,27366],[30,50592],[31,30900],[32,53328],[33,54708],[34,52560],[35,96936],[36,47490],[37,93366],[38,60204],[39,9648],[40,20394],[41,45810],[42,51396],[43,16446],[44,4206],[45,5322],[46,7644],[47,2316],[48,2052],[49,966],[50,1890],[51,1608]],"done":true}},"fc":{"2026":3970000,"2027":4000000},"fc_note":{"2027":"自作モデル（ADF&G公式は367万尾）"}}.rows;
+const DAILY0={},FC0={};
+const Q=['q10','q25','q50','q75','q90'],PS=[.1,.25,.5,.75,.9],TRAVEL=2,WIN=25,KEY='brooksBearNavi.v1';
+const $=id=>document.getElementById(id);
+const EMB={"updated":"2026-12-04","rows":[[1958,35.0,35.7,36.9,39.8,44.3,8.94,null,null],[1959,32.6,34.5,40.5,42.1,43.8,8.18,null,null],[1960,30.8,35.2,37.0,41.1,45.9,7.94,null,null],[1961,32.0,32.5,38.2,41.7,43.8,8.12,null,null],[1962,29.7,34.0,34.7,35.6,36.5,7.8,null,null],[1963,29.2,32.2,34.7,37.6,40.9,7.63,1796531,905358],[1964,31.8,34.8,35.6,36.6,40.2,8.48,1943395,1349604],[1965,33.9,35.2,36.5,42.3,45.7,7.29,1222067,717798],[1966,32.5,34.4,35.6,36.7,38.0,8.04,2884786,1016445],[1967,26.6,28.4,30.6,34.8,39.1,7.7,1555050,755640],[1968,27.5,29.9,32.0,34.2,35.9,8.96,1822083,1023222],[1969,28.2,29.5,31.2,32.9,35.1,7.93,2641101,1331202],[1970,28.9,32.1,35.1,37.3,41.0,8.72,2689519,732502],[1971,36.4,37.8,38.9,40.2,41.8,8.0,3658033,935754],[1972,31.0,33.9,35.3,37.1,40.0,6.86,1468384,586518],[1973,30.7,34.8,36.6,38.1,42.9,6.79,684258,356676],[1974,28.3,29.9,32.2,34.2,35.7,7.64,1474643,1241058],[1975,30.4,34.0,35.1,36.5,40.4,8.33,3211149,2026686],[1976,31.6,32.7,35.9,39.2,40.3,7.45,3200600,1320750],[1977,26.8,28.6,30.9,33.6,39.8,7.82,2912820,1085856],[1978,29.5,34.1,35.5,37.4,41.3,8.76,2256809,813378],[1979,24.6,25.8,27.8,32.0,36.0,8.46,2826605,925362],[1980,27.3,28.5,30.0,33.3,38.0,8.88,5080050,2644698],[1981,29.0,29.9,33.2,37.7,38.6,7.72,8756831,1796220],[1982,29.3,30.0,34.0,37.8,46.2,9.09,4660805,1155552],[1983,26.9,28.6,34.2,40.2,42.9,7.33,3308264,888294],[1984,27.4,28.7,33.1,34.8,38.4,8.7,3876353,1242474],[1985,27.0,28.8,36.5,38.1,44.0,8.62,4237309,1849938],[1986,31.4,32.2,36.5,39.0,39.9,7.78,3991315,1977645],[1987,30.3,30.9,35.9,37.6,40.5,8.32,2319010,1061806],[1988,29.3,30.8,34.1,39.1,41.2,8.88,1962972,1037862],[1989,27.5,28.6,31.3,34.3,41.7,8.68,3669831,1161984],[1990,28.6,30.7,33.8,39.3,44.5,8.74,8300331,2092578],[1991,28.1,29.5,31.0,33.2,43.3,8.16,9754424,3578508],[1992,26.8,32.2,33.4,39.8,42.1,9.03,5222906,1606650],[1993,25.2,30.8,33.5,36.1,40.0,8.02,5577184,1535658],[1994,31.7,32.7,36.7,40.8,46.2,8.76,3700808,990810],[1995,24.8,29.0,35.2,38.7,44.3,8.33,3440141,1111140],[1996,24.9,29.1,33.1,37.6,44.1,9.14,4662460,1078098],[1997,30.8,34.4,36.9,38.9,42.4,8.3,1910810,1025664],[1998,31.3,32.9,35.1,38.6,41.7,8.98,2365116,1202172],[1999,29.3,31.4,34.4,41.3,44.6,8.26,4701483,1625364],[2000,24.7,29.2,38.5,40.6,41.7,7.78,3967486,1375488],[2001,24.0,28.0,31.1,34.5,38.0,8.16,5991184,1830000],[2002,25.3,27.5,30.3,33.9,37.0,8.62,2813597,1263918],[2003,24.6,27.5,31.0,33.5,39.3,8.98,4861853,1831170],[2004,27.1,29.5,35.2,38.9,42.3,9.94,4066709,1939674],[2005,28.2,30.6,34.7,39.4,43.6,8.66,8765371,2744622],[2006,26.4,31.5,35.7,38.7,43.2,8.98,5342241,1953228],[2007,27.4,30.5,36.3,40.0,41.7,8.73,8438491,2945304],[2008,28.8,32.2,34.1,38.5,41.3,8.12,9129940,2472690],[2009,24.1,28.2,32.3,37.0,39.3,8.25,4912919,1169466],[2010,27.4,30.4,35.5,38.0,41.1,8.35,5436897,1463928],[2011,26.3,28.0,32.9,42.0,43.5,8.23,5520113,1177074],[2012,25.9,28.7,33.2,37.1,42.7,8.11,3322918,900312],[2013,22.5,26.9,30.1,37.3,38.7,7.14,3074881,938160],[2014,23.1,26.2,28.8,34.5,39.9,8.28,5323139,1474428],[2015,27.7,32.8,39.1,43.4,47.1,10.05,6090439,1920954],[2016,29.8,32.5,38.8,44.6,48.5,9.48,5037024,1691910],[2017,null,null,null,null,null,11.1,5975665,1899972],[2018,null,null,null,null,null,8.94,6926059,2221152],[2019,null,null,41.0,null,null,10.0,8824530,2911470],[2020,null,null,null,null,null,10.36,10102211,4112160],[2021,null,null,null,null,null,9.45,7180305,2796534],[2022,null,null,null,null,null,8.95,6455406,1921296],[2023,30.4,33.4,36.1,43.4,45.5,8.43,6895356,1156206],[2024,33.2,34.3,36.6,44.3,45.6,8.8,3160468,926112],[2025,26.2,29.3,30.7,37.2,42.0,8.12,4853062,1042152],[2026,27.2,29.8,34.2,37.1,41.1,9.56,3900000,892326],[2027,null,null,null,null,null,9.14,null,null]],"daily":{"2023":{"pts":[[21,210],[22,78],[23,72],[24,48],[25,78],[26,33492],[27,42732],[28,12192],[29,16656],[30,2292],[31,18576],[32,5346],[33,79188],[34,195582],[35,75774],[36,85086],[37,85188],[38,12522],[39,3762],[40,22914],[41,110640],[42,16884],[43,10008],[44,85206],[45,97050],[46,57618],[47,20262],[48,12300],[49,9390],[50,24330],[51,20730]],"done":true},"2024":{"pts":[[21,48],[22,222],[23,96],[24,72],[25,3336],[26,66],[27,858],[28,900],[29,3126],[30,3630],[31,1854],[32,24066],[33,21648],[34,140640],[35,117978],[36,98376],[37,73014],[38,46776],[39,6180],[40,4356],[41,27966],[42,19806],[43,35736],[44,35214],[45,83718],[46,137334],[47,29172],[48,5874],[49,666],[50,1320],[51,2064]],"done":true},"2025":{"pts":[[18,66],[19,1950],[20,858],[21,1032],[22,7422],[23,47670],[24,17556],[25,10428],[26,9288],[27,41334],[28,20628],[29,34206],[30,221046],[31,145020],[32,25692],[33,17130],[34,2466],[35,55896],[36,45438],[37,67452],[38,38514],[39,25818],[40,18414],[41,33570],[42,49710],[43,19668],[44,14310],[45,17454],[46,8826],[47,20316],[48,10932],[49,2088],[50,2466],[51,7488]],"done":true},"2026":{"pts":[[20,36],[21,54],[22,60],[23,192],[24,804],[25,9828],[26,13236],[27,47832],[28,83136],[29,27366],[30,50592],[31,30900],[32,53328],[33,54708],[34,52560],[35,96936],[36,47490],[37,93366],[38,60204],[39,9648],[40,20394],[41,45810],[42,51396],[43,16446],[44,4206],[45,5322],[46,7644],[47,2316],[48,2052],[49,966],[50,1890],[51,1608]],"done":true}},"fc":{"2026":3970000,"2027":4000000},"fc_note":{"2027":"自作モデル（ADF&G公式は367万尾）"}};let U={rows:{},daily:{},fc:{}},M={},UPD=EMB.updated;
+function load(d){BASE=d.rows;U={rows:{},daily:d.daily||{},fc:d.fc||{}};UPD=d.updated}
+load(EMB);
+const MON=[[0,6],[30,7],[61,8],[92,9],[122,10]];
+function md(d){d=Math.round(d);let m=6,b=0;for(const [o,mm] of MON){if(d>o){m=mm;b=o}}return m+'月'+(d-b)+'日'}
+function toDay(m,d){return m==6?d:m==7?30+d:m==8?61+d:m==5?d-31:d+92}
+function quant(pts){pts=[...pts].sort((a,b)=>a[0]-b[0]);const tot=pts.reduce((s,p)=>s+p[1],0);let c=0;const q={};for(const [d,n] of pts){const pv=c;c+=n;PS.forEach((p,i)=>{if(q[Q[i]]===undefined&&c>=p*tot&&n>0)q[Q[i]]=+((d-1)+(p*tot-pv)/n).toFixed(1)})}q.esc=tot;return q}
+function build(){
+  const R={};BASE.forEach(r=>{R[r[0]]={y:r[0],q10:r[1],q25:r[2],q50:r[3],q75:r[4],q90:r[5],fall:r[6],run:r[7],esc:r[8]}});
+  const D=Object.assign({},DAILY0),F=Object.assign({},FC0);
+  for(const [y,o] of Object.entries(U.rows)){R[y]=Object.assign(R[y]||{y:+y,q10:null,q25:null,q50:null,q75:null,q90:null,fall:null,run:null,esc:null},o)}
+  for(const [y,o] of Object.entries(U.daily)){D[y]=o.pts;if(o.done){const q=quant(o.pts);R[y]=Object.assign(R[y]||{y:+y},q);if(!(U.rows[y]&&U.rows[y].esc))R[y].esc=q.esc}else if(R[y]){Q.forEach(k=>{if(!(U.rows[y]&&U.rows[y][k]))R[y][k]=null})}}
+  Object.assign(F,U.fc);
+  const rows=Object.values(R).sort((a,b)=>a.y-b.y);
+  return {rows,D,F}
+}
+function fit(rows,q){const r=rows.filter(x=>x[q]!=null&&x.fall!=null).slice(-WIN);const n=r.length;if(n<5)return null;const mx=r.reduce((s,x)=>s+x.fall,0)/n,my=r.reduce((s,x)=>s+x[q],0)/n;let sxy=0,sxx=0;r.forEach(x=>{sxy+=(x.fall-mx)*(x[q]-my);sxx+=(x.fall-mx)**2});const b=sxx?sxy/sxx:0;const mean=rows.filter(x=>x[q]!=null).slice(-WIN).reduce((s,x,i,a)=>s+x[q]/a.length,0);return {a:my-b*mx,b,mean,mx}}
+function pred(rows,fall){const o={};Q.forEach(q=>{const f=fit(rows,q);o[q]=f?(fall==null?f.mean:0.5*(f.a+f.b*fall)+0.5*f.mean):null});return o}
+function median(a){a=[...a].sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null}
+function escFc(rows,y,run){const r=rows.filter(x=>x.y<y&&x.run&&x.esc).slice(-3);const ratio=median(r.map(x=>x.esc/x.run));if(!run||!ratio)return null;const e=Math.max(800000,run*ratio);return {e,ratio,lo:Math.max(800000,e*0.68),hi:e*1.7}}
+function compute(){
+  const {rows,D,F}=build();
+  const withQ=rows.filter(r=>r.q50!=null);const last=withQ[withQ.length-1].y;
+  const T=last+1;const tRow=rows.find(r=>r.y==T);
+  const fall=tRow&&tRow.fall!=null?tRow.fall:null;
+  const hist=[];rows.filter(r=>r.y>=1980&&r.q50!=null).forEach(r=>{const tr=rows.filter(x=>x.y<r.y);const f=fit(tr,'q50');if(!f)return;const p=r.fall==null?f.mean:0.5*(f.a+f.b*r.fall)+0.5*f.mean;const c1=tr.filter(x=>x.q50!=null).reduce((s,x,i,a)=>s+x.q50/a.length,0);hist.push([r.y,p,r.q50,c1])});
+  const err=hist.map(h=>h[1]-h[2]);
+  const chkY=[...withQ].reverse().find(r=>D[r.y]&&r.q10!=null);
+  M={rows,D,F,T,fall,hist,mae:err.reduce((s,e)=>s+Math.abs(e),0)/err.length,in3:err.filter(e=>Math.abs(e)<=3).length/err.length,chk:chkY?chkY.y:null,clim:Object.fromEntries(Q.map(q=>[q,withQ.filter(r=>r[q]!=null).reduce((s,r,i,a)=>s+r[q]/a.length,0)])),sd:Math.sqrt(withQ.filter(r=>r.y>=1980).reduce((s,r,i,a)=>{const m=a.reduce((t,x)=>t+x.q50,0)/a.length;return s+(r.q50-m)**2/(a.length-1)},0)),nYears:withQ.length};
+  const f50=fit(rows,'q50');M.fallMean=f50?f50.mx:9;
+  M.esc=escFc(rows,T,F[T]);
+  const sl=$('sst');sl.value=fall!=null?fall:M.fallMean.toFixed(2);
+}
+function cdfKnots(q){return [[q.q10-7,0],[q.q10,.1],[q.q25,.25],[q.q50,.5],[q.q75,.75],[q.q90,.9],[q.q90+8,1]]}
+function cdf(k,x){if(x<=k[0][0])return 0;for(let i=1;i<k.length;i++){if(x<=k[i][0]){const a=k[i-1],b=k[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}}return 1}
+function daily(q,shift,tot){const k=cdfKnots(q);let v=[];for(let d=10;d<=70;d++){v.push([d,cdf(k,d-TRAVEL-shift)-cdf(k,d-1-TRAVEL-shift)])}for(let r=0;r<2;r++){v=v.map((p,i)=>{const a=v[Math.max(0,i-1)][1],b=v[Math.min(v.length-1,i+1)][1];return [p[0],(a+2*p[1]+b)/4]})}return v.map(p=>[p[0],p[1]*tot])}
+function bearWin(q,scn){return [q.q50+TRAVEL+2,q.q90+TRAVEL+3+2*(-scn)]}
+function svgEl(box){box.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');box.appendChild(s);return s}
+const man=v=>Math.round(v/10000)+'万';
+function drawSeason(){
+  const box=$('figSeason'),s=svgEl(box),W=box.clientWidth,H=box.clientHeight,sst=+$('sst').value,scn=+$('scn').value;
+  const q=pred(M.rows.filter(r=>r.y<M.T),sst);
+  const brooks=M.esc?M.esc.e*0.2:180000;
+  const m={l:44,r:12,t:16,b:58},x0=15,x1=133,X=d=>m.l+(d-x0)/(x1-x0)*(W-m.l-m.r),pH=H-m.t-m.b-34;
+  const cur=daily(q,0,brooks),lo=daily(q,-3,brooks),hi=daily(q,3,brooks),mx=Math.max(...cur.map(p=>p[1]),...lo.map(p=>p[1]))*1.12,Y=v=>m.t+pH-(v/mx)*pH;
+  const bw=bearWin(q,scn),sep=[95,122],sepStr=Math.max(.45,Math.min(1,brooks/366000*1.1));
+  let h=`<rect x="${X(bw[0])}" y="${m.t}" width="${X(bw[1])-X(bw[0])}" height="${pH}" fill="var(--sky)" fill-opacity=".14"/><rect x="${X(sep[0])}" y="${m.t}" width="${X(sep[1])-X(sep[0])}" height="${pH}" fill="var(--teal)" fill-opacity=".14"/>`;
+  [0,mx/2.24,mx/1.12].forEach(v=>{h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v?Math.round(v/1000)+'千':0}</text>`});
+  const band=lo.map((p,i)=>[p[0],Math.max(p[1],hi[i][1])]);
+  h+=`<path d="M${band.map(p=>X(p[0])+','+Y(p[1])).join('L')}L${X(70)},${Y(0)}L${X(10)},${Y(0)}Z" fill="var(--skyB)" opacity=".55"/>`;
+  h+=`<path d="M${cur.map(p=>X(p[0])+','+Y(p[1])).join('L')}L${X(70)},${Y(0)}L${X(10)},${Y(0)}Z" fill="var(--sky)" fill-opacity=".3" stroke="var(--sky)" stroke-width="2"/>`;
+  const sepY=Y(mx*0.18*sepStr);h+=`<path d="M${X(80)},${Y(0)} C${X(92)},${Y(0)} ${X(96)},${sepY} ${X(104)},${sepY} S${X(118)},${sepY} ${X(132)},${Y(mx*.03)}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const pk=cur.reduce((a,b)=>b[1]>a[1]?b:a);
+  h+=`<circle cx="${X(pk[0])}" cy="${Y(pk[1])}" r="3.5" fill="var(--sky)"/><text x="${X(bw[1])+6}" y="${m.t+14}" style="fill:var(--sky);font-weight:700">7月の山 ${md(bw[0])}〜</text><text x="${X(bw[1])+6}" y="${m.t+32}" style="fill:var(--sky)">魚のピーク ${md(pk[0])}</text>`;
+  h+=`<text x="${X(sep[0])+6}" y="${m.t+14}" style="fill:var(--teal);font-weight:700">9月の山</text>`+(W>=520?`<text x="${X(sep[0])+6}" y="${m.t+30}">産卵後のサケ（破線は目安）</text><text x="${X(66)}" y="${m.t+64}">8月はクマが周りの川へ</text>`:'');
+  [[16,'6/16'],[31,'7/1'],[46,'7/16'],[62,'8/1'],[77,'8/16'],[93,'9/1'],[108,'9/16'],[123,'10/1']].forEach(([d,l],i)=>{if(W<520&&i%2)return;h+=`<line x1="${X(d)}" x2="${X(d)}" y1="${m.t+pH}" y2="${m.t+pH+4}" stroke="var(--faint)"/><text x="${X(d)}" y="${m.t+pH+17}" text-anchor="middle">${l}</text>`});
+  const sy=m.t+pH+28,seg=[[x0,bw[0]-6,.12],[bw[0]-6,bw[0],.45],[bw[0],bw[1],1],[bw[1],bw[1]+6,.45],[bw[1]+6,80,.12],[80,sep[0],.4],[sep[0],sep[1],.9*sepStr+.1],[sep[1],x1,.4]];
+  h+=`<text x="${m.l-6}" y="${sy+12}" text-anchor="end">クマ</text>`;
+  seg.forEach(([a,b,v])=>{h+=`<rect x="${X(a)}" y="${sy}" width="${Math.max(0,X(b)-X(a)-1)}" height="16" rx="3" fill="${a>=80?'var(--teal)':'var(--sky)'}" opacity="${v}"/>`});
+  h+=`<text x="${W-m.r}" y="${H-4}" text-anchor="end">下の帯：クマの見やすさの目安（濃いほど多い）</text>`;
+  s.innerHTML=h;
+  $('sstv').textContent=sst.toFixed(2)+'℃';
+  $('vJul').textContent=md(bw[0])+'〜'+md(bw[1]).replace('7月','');
+  $('sJul').textContent='中でも'+md(bw[0]+2)+'〜'+md(bw[1]-2).replace('7月','')+'が最有力。前後3日ほどずれる可能性あり';
+  $('core').textContent=md(bw[0]+2)+'〜'+md(bw[1]-2).replace('7月','');
+  $('wPeak').textContent=md(pk[0]);
+  const d=sst-M.fallMean;$('wSst').textContent=(d>=0?'約'+d.toFixed(1)+'℃暖かい':'約'+(-d).toFixed(1)+'℃冷たい')+'（'+sst.toFixed(2)+'℃）';
+  const shift=q.q50-M.clim.q50;$('whyShift').textContent=(shift>=0?'約'+shift.toFixed(1)+'日遅め':'約'+(-shift).toFixed(1)+'日早め');
+  if(M.esc){$('vFish').innerHTML=`約${man(M.esc.e*0.2)}尾 <small>${man(M.esc.lo*0.2)}〜${man(M.esc.hi*0.2)}</small>`;$('sFish').textContent=`ナクネク川の回帰数の予測 ${man(M.F[M.T])}尾 × 直近3年の遡上割合 ${(M.esc.ratio*100).toFixed(0)}% × ブルックスの割合20%`;$('wSep').textContent=M.esc.e*0.2<300000?' 今年はブルックスに入るサケが少なめの見込みのため、9月のクマもやや少ないか、早めに散る可能性があります（未検証の目安）。':''}
+  else{$('vFish').innerHTML='未入力';$('sFish').textContent='ADF&Gの回帰数の予測（11月発表）が入ると表示されます';$('wSep').textContent=''}
+  const st=$('status'),ud=U.daily[M.T];
+  if(M.fall==null){st.hidden=false;st.innerHTML=`<h3>仮の予測</h3><p style="margin:6px 0 0">${M.T}年の前年秋の海水温がまだ入っていないため、時期は平年値と直近25年の平均から出しています。11月〜12月に海水温が自動で入ると確定版になります。</p>`}
+  else st.hidden=true;
+  if(ud&&!ud.done){const pts=ud.pts,cum=pts.reduce((s,p)=>s+p[1],0),lastD=Math.max(...pts.map(p=>p[0])),exp=cdf(cdfKnots(q),lastD),expC=cdf(cdfKnots(M.clim),lastD);st.hidden=false;st.innerHTML=`<h3>${M.T}年 シーズン速報（${md(lastD)}まで）</h3><p style="margin:6px 0 0">累計 ${cum.toLocaleString()}尾。${M.esc?`予測した遡上数（${man(M.esc.e)}尾）の約${Math.round(cum/M.esc.e*100)}%です。`:''}平年ならこの日までに約${Math.round(expC*100)}%、今年の予測では約${Math.round(exp*100)}%が通る時期です。${M.esc?(cum/M.esc.e>exp+0.1?'予測より<strong>早いか、数が多い</strong>可能性があります。':cum/M.esc.e<exp-0.1?'予測より<strong>遅いか、数が少ない</strong>可能性があります。':'ほぼ予測どおりに進んでいます。'):''}</p>`}
+}
+function drawChk(){
+  const box=$('figChk'),s=svgEl(box);if(!M.chk){s.innerHTML='';$('tChk').innerHTML='<tr><td colspan="4">答え合わせできる年がありません</td></tr>';return}
+  const y=M.chk;document.querySelectorAll('.yC').forEach(e=>e.textContent=y);
+  const tr=M.rows.filter(r=>r.y<y),act=M.rows.find(r=>r.y==y),P=pred(tr,act.fall),CL=Object.fromEntries(Q.map(q=>[q,tr.filter(r=>r[q]!=null).reduce((s,r,i,a)=>s+r[q]/a.length,0)]));
+  const W=box.clientWidth,H=box.clientHeight,m={l:40,r:12,t:12,b:30},x0=18,x1=54,X=d=>m.l+(d-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(1-v)*(H-m.t-m.b);
+  let h='';[0,.5,1].forEach(v=>{h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`});
+  const line=(q,col,dash)=>{const k=cdfKnots(q);let p=[];for(let d=x0;d<=x1;d+=.5)p.push(X(d)+','+Y(cdf(k,d)));return `<path d="M${p.join('L')}" fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''}/>`};
+  h+=line(CL,'var(--faint)',1)+line(P,'var(--sky)',0);
+  const pts=[...M.D[y]].sort((a,b)=>a[0]-b[0]),tot=pts.reduce((a,b)=>a+b[1],0);let c=0,pp=[];pts.forEach(([d,n])=>{c+=n;pp.push(X(d)+','+Y(c/tot))});h+=`<path d="M${pp.join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  h+=`<text x="${X(act.q50)+6}" y="${Y(.5)+16}" style="fill:var(--ink);font-weight:700">実際の中心 ${md(act.q50)}</text><text x="${X(P.q50)+6}" y="${Y(.5)-6}" style="fill:var(--sky)">試算 ${md(P.q50)}</text>`;
+  [[21,'6/21'],[26,'6/26'],[31,'7/1'],[36,'7/6'],[41,'7/11'],[46,'7/16'],[51,'7/21']].forEach(([d,l],i)=>{if(W<420&&i%2)return;h+=`<text x="${X(d)}" y="${H-10}" text-anchor="middle">${l}</text>`});
+  s.innerHTML=h;
+  const rows=[['10%通過日','q10'],['25%通過日','q25'],['中心日（50%）','q50'],['75%通過日','q75'],['90%通過日','q90']].map(([l,k])=>{const e=P[k]-act[k];return `<tr><td>${l}</td><td class="n">${md(P[k])}</td><td class="n">${md(act[k])}</td><td class="n ${Math.abs(e)<=3?'good':'bad'}">${e>0?'+':''}${e.toFixed(1)}日</td></tr>`});
+  const bp=bearWin(P,0),ba=bearWin(act,0),ov=Math.max(0,Math.min(bp[1],ba[1])-Math.max(bp[0],ba[0]))/(ba[1]-ba[0]);
+  rows.push(`<tr><td>7月のクマの山（推定）</td><td class="n">${md(bp[0])}〜${md(bp[1]).replace('7月','')}</td><td class="n">${md(ba[0])}〜${md(ba[1]).replace('7月','')}</td><td class="n ${ov>=.7?'good':'bad'}">${Math.round(ov*100)}%重なる</td></tr>`);
+  const ef=escFc(M.rows,y,M.F[y]);if(ef&&act.esc){const e=ef.e/act.esc-1;rows.push(`<tr><td>ナクネク川の遡上数</td><td class="n">${man(ef.e)}尾</td><td class="n">${man(act.esc)}尾</td><td class="n ${Math.abs(e)<=.3?'good':'bad'}">${e>0?'+':''}${Math.round(e*100)}%</td></tr><tr><td>ブルックス滝を通る数（推定）</td><td class="n">${man(ef.e*.2)}尾</td><td class="n">${man(act.esc*.2)}尾</td><td class="n ${Math.abs(e)<=.3?'good':'bad'}">${e>0?'+':''}${Math.round(e*100)}%</td></tr>`)}
+  $('tChk').innerHTML=rows.join('');
+}
+function drawHind(){
+  const box=$('figHind'),s=svgEl(box),W=box.clientWidth,H=box.clientHeight,HS=M.hist,m={l:46,r:12,t:12,b:28},y0=1979,y1=HS[HS.length-1][0]+1,v0=27,v1=42,X=y=>m.l+(y-y0)/(y1-y0)*(W-m.l-m.r),Y=v=>m.t+(v1-Math.max(v0,Math.min(v1,v)))/(v1-v0)*(H-m.t-m.b);
+  let h='';[[28,'6/28'],[31,'7/1'],[35,'7/5'],[39,'7/9']].forEach(([v,l])=>{h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${l}</text>`});
+  h+=`<path d="M${HS.map(r=>X(r[0])+','+Y(r[1])).join('L')}" fill="none" stroke="var(--sky)" stroke-width="2"/>`;
+  HS.forEach(r=>{const bad=Math.abs(r[1]-r[2])>3;h+=`<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${Y(r[1])}" y2="${Y(r[2])}" stroke="${bad?'var(--rose)':'var(--faint)'}" opacity=".6"/><circle cx="${X(r[0])}" cy="${Y(r[2])}" r="${bad?4.5:3.5}" fill="${bad?'var(--rose)':'var(--ink)'}"/>`});
+  for(let y=1980;y<y1;y+=10)h+=`<text x="${X(y)}" y="${H-8}" text-anchor="middle">${y}</text>`;
+  s.innerHTML=h;
+}
+function texts(){
+  document.querySelectorAll('.yT').forEach(e=>e.textContent=M.T);$('tagYear').textContent=M.T+'年シーズン試算';
+  $('wMid').textContent=md(M.clim.q50);$('wN').textContent=M.nYears;$('wSd').textContent=M.sd.toFixed(1);
+  $('hN').textContent=M.hist.length;$('hMae').textContent=M.mae.toFixed(1);$('hIn3').textContent=Math.round(M.in3*100);
+  $('upd').textContent=UPD;
+}
+function all(){compute();texts();drawSeason();drawChk();drawHind()}
+$('sst').addEventListener('input',drawSeason);$('scn').addEventListener('change',drawSeason);
+$('reset').addEventListener('click',()=>{$('scn').value='0';all()});
+const ro=new ResizeObserver(()=>{drawSeason();drawChk();drawHind()});ro.observe(document.querySelector('main'));
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>io.observe(x));
+all();
+fetch('data/data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.rows){load(d);all()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

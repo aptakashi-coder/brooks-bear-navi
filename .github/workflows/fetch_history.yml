@@ -1,0 +1,38 @@
+name: 過去の報告書から日別遡上数を取り出す（1回だけ使う）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 道具を入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: ADF&G 年次報告をダウンロードして表の部分を文字にする
+        run: |
+          mkdir -p history
+          for id in FMR18-11 FMR18-27 FMR19-12 FMR20-23 FMR21-04 FMR21-16 FMR22-14 FMR23-08; do
+            curl -sSL -m 180 -A "Mozilla/5.0 (brooks-bear-navi history fetch)" -o "$id.pdf" "https://www.adfg.alaska.gov/FedAidPDFs/$id.pdf" || continue
+            pdftotext -layout "$id.pdf" "$id.txt" || continue
+            {
+              echo "### $id"
+              head -c 1500 "$id.txt"
+              echo
+              echo "### Naknek daily tables"
+              awk 'BEGIN{RS="\f"} /[Dd]aily sockeye salmon escapement|tower counts by river/ {print; print "\f"}' "$id.txt"
+            } > "history/$id.txt"
+            rm -f "$id.pdf" "$id.txt"
+          done
+          ls -la history
+      - name: 保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add history
+          git commit -m "過去の年次報告から日別遡上数の表を取り出す" || echo "変更なし"
+          git push
