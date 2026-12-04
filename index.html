@@ -84,20 +84,32 @@ footer .wrap{display:grid;gap:6px}
 <header><div class="wrap">
   <div class="hrow"><div><span class="tag" id="tagYear">2027年シーズン試算</span><span class="loc">アラスカ州 カトマイ国立公園 ブルックス川・ブルックス滝</span>
   <h1>ブルックス川 クマ観察ナビ：サケの遡上時期からヒグマのピークを読む</h1></div></div>
-  <nav id="nav"><a href="#s0" class="on">使いどころ</a><a href="#s1">1. おすすめ時期</a><a href="#s2">2. 答え合わせ</a><a href="#s3">3. 改善記録</a><a href="#s4">4. 9月とギンザケ</a><a href="#s5">5. クマの移動</a><a href="#s6">6. 自動更新</a><a href="#s7">7. もっと調べる</a></nav>
+  <nav id="nav"><a href="#s0" class="on">このツールについて</a><a href="#s1">1. おすすめ時期</a><a href="#s2">2. 答え合わせ</a><a href="#s3">3. 改善記録</a><a href="#s4">4. 9月とギンザケ</a><a href="#s5">5. クマの移動</a><a href="#s6">6. 自動更新</a><a href="#s7">7. もっと調べる</a></nav>
 </div></header>
 
 <main class="wrap">
 
 <section id="s0" class="card" style="border-color:var(--skyB)">
-  <h2><span class="sq">■</span>このツールの使いどころ</h2>
-  <p class="lead" style="color:var(--ink)">カトマイ国立公園のブルックス川で、ヒグマを見に行く時期を選ぶためのツールです。ベニザケが滝を登る7月と、産卵後のサケをクマが食べに戻る9月について、来年いつごろが山になりそうかを、過去のデータと研究にもとづく計算式で示します。<strong>強いのは「時期」の予測</strong>で、過去の試算では外れは平均2日ほどでした。「数」は3割ほど外れることがあるため、目安として見てください。</p>
-  <p class="lead" style="color:var(--ink)">ページを開くだけで使えます。最新の遡上数や海水温は自動で取り込まれ、予測も自動で新しくなります。</p>
-  <div class="grid4" style="margin-top:14px">
-    <div class="tile"><div class="k">12月ごろ</div><div class="s" style="color:var(--ink)">翌年の旅行の日程を決める。秋の海水温とADF&amp;Gの公式予測（11月発表）が入った確定版を見る。</div></div>
-    <div class="tile"><div class="k">7月（シーズン中）</div><div class="s" style="color:var(--ink)">毎日の遡上数が自動で入り、その年が早いか遅いかが「シーズン速報」で分かる。</div></div>
-    <div class="tile"><div class="k">8月ごろ</div><div class="s" style="color:var(--ink)">その年の実測で答え合わせと式の作り直しが自動で行われ、翌年の仮の予測が出る（時期は平年値と直近25年の平均から）。</div></div>
-    <div class="tile"><div class="k">11月〜12月</div><div class="s" style="color:var(--ink)">秋の海水温が自動で入り、仮の予測が確定版になる。</div></div>
+  <h2><span class="sq">■</span>このツールについて</h2>
+  <p class="lead" style="color:var(--ink)">カトマイ国立公園のブルックス川で、ヒグマを見に行く時期を選ぶためのツールです。ベニザケが滝を登る7月と、産卵後のサケをクマが食べに戻る9月について、来年いつごろが山になりそうかを示します。<strong>強いのは「時期」の予測</strong>で、過去47年で試すと外れは平均2日ほどでした。「数」は3割ほど外れることがあるため、目安として見てください。ページを開くだけで使え、データの入力は要りません。</p>
+  <div class="grid2" style="margin-top:14px">
+    <div><h3>どうやって予測しているか</h3><ol class="why">
+      <li><strong>サケの遡上日</strong>：ナクネク川の計数塔で1958年から数えている毎日の遡上数から、「遡上の半分が通る日」を年ごとに出します。この日は毎年ほぼ同じ（7月5日前後、ずれは±3日ほど）です。</li>
+      <li><strong>海水温で少し補正</strong>：前年9〜10月のベーリング海が暖かいと、翌年の遡上は少し遅れる傾向があります。直近25年の平均と、水温から出した値を半分ずつ混ぜて予測日にします。</li>
+      <li><strong>クマの山に直す</strong>：サケが計数塔からブルックス滝まで来るのに約2日。クマは魚が増えてから集まり、遅いサケを狙って残るので、魚の山より数日遅れて山になるとして、7月の見ごろを出します（NPSの「7月中旬」に合わせて調整）。</li>
+      <li><strong>数の目安</strong>：ADF&amp;Gの翌年予測の回帰数に、直近3年の「漁を逃れて川に入った割合」と、そのうちブルックス川に入る約20%（NPS）をかけます。</li></ol></div>
+    <div><h3>使い方（どこを見るか）</h3><ol class="why">
+      <li><strong>1章の4つの枠</strong>：来年の7月と9月の見ごろ、滝を通るサケの数。まずここだけ見れば十分です。</li>
+      <li><strong>1章のグラフ</strong>：青い山がサケ、下の帯がクマの見やすさ。帯が濃い日ほどおすすめです。水温のつまみや「周りの川の様子」を変えると、予測がどう動くか試せます（「データの値に戻す」で元どおり）。</li>
+      <li><strong>2章の答え合わせ</strong>：去年、実測を使わずに予測した結果と実際の差。どれくらい信用できるかの目安です。</li>
+      <li><strong>7月の旅行中・直前</strong>：1章の上に「シーズン速報」が出て、その年が早いか遅いかが分かります。</li></ol></div>
+  </div>
+  <h3 style="margin-top:16px">自動更新の頻度（時刻はアラスカ時間の夜8時ごろ）</h3>
+  <div class="grid4">
+    <div class="tile"><div class="k">6月20日〜7月31日：毎日</div><div class="s" style="color:var(--ink)">その日の遡上数を取り込み、「シーズン速報」を出す。</div></div>
+    <div class="tile"><div class="k">8月1日・15日</div><div class="s" style="color:var(--ink)">その年の確定値で答え合わせと式の作り直し。翌年の仮の予測（時期のみ）が出る。</div></div>
+    <div class="tile"><div class="k">11月1日・15日、12月1日・15日</div><div class="s" style="color:var(--ink)">秋の海水温（NOAA）とADF&amp;Gの翌年予測（11月発表）を取り込み、確定版にする。旅行の日程はこの後に決めるのがおすすめ。</div></div>
+    <div class="tile"><div class="k">4月1日</div><div class="s" style="color:var(--ink)">念のための確認。データの訂正があれば反映。</div></div>
   </div>
 </section>
 
@@ -225,12 +237,12 @@ footer .wrap{display:grid;gap:6px}
   <h2><span class="sq">■</span>6. データの自動更新</h2>
   <p class="lead">このページは、公開されているデータを自動で取りに行き、予測・答え合わせ・改善記録を計算し直します。見る人は何もする必要はありません。</p>
   <div class="grid4">
-    <div class="tile"><div class="k">6月中旬〜8月上旬（毎日）</div><div class="s" style="color:var(--ink)">ADF&amp;Gが毎日発表するナクネク川の遡上数を取りに行き、1章に「シーズン速報」を出します。</div></div>
-    <div class="tile"><div class="k">8月上旬（シーズン終了後）</div><div class="s" style="color:var(--ink)">その年の実測で2章の答え合わせと式の作り直しが自動で行われ、翌年の仮の予測が出ます。</div></div>
-    <div class="tile"><div class="k">11月〜12月</div><div class="s" style="color:var(--ink)">NOAAの海水温（9〜10月）を取りに行き、翌年の時期の予測を確定版にします。</div></div>
+    <div class="tile"><div class="k">6月20日〜7月31日（毎日）</div><div class="s" style="color:var(--ink)">ADF&amp;Gが毎日発表するナクネク川の遡上数を取りに行き、1章に「シーズン速報」を出します。</div></div>
+    <div class="tile"><div class="k">8月1日・15日</div><div class="s" style="color:var(--ink)">その年の実測で2章の答え合わせと式の作り直しが自動で行われ、翌年の仮の予測が出ます。</div></div>
+    <div class="tile"><div class="k">11月・12月の1日と15日</div><div class="s" style="color:var(--ink)">NOAAの海水温（9〜10月）とADF&amp;Gの翌年予測を取りに行き、予測を確定版にします。</div></div>
     <div class="tile"><div class="k">最終更新</div><div class="v" id="upd" style="font-size:20px">–</div><div class="s" id="updNote">データが取れなかった日は、前回の値のまま表示します。</div></div>
   </div>
-  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">ブルックス滝を通る数の予測に使う「翌年の回帰数の予測」は、ADF&amp;Gが11月に発表する数字を年に1回反映します。</p>
+  <p style="font-size:13px;color:var(--mut);margin:12px 0 0">ブルックス滝を通る数の予測に使う「翌年の回帰数の予測」は、ADF&amp;Gが11月に発表するPDFから自動で読み取ります。2027年分だけは、作成時の自作モデル（400万尾、ADF&amp;G公式は367万尾）を使っています。</p>
 </section>
 
 <section id="s7" class="card">

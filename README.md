@@ -4,14 +4,12 @@
 
 - ページ: `index.html`（GitHub Pages で公開）
 - データ: `data/data.json`（1958年以降のナクネク川の遡上時期・数、ベーリング海南東部の秋の水温）
-- 自動更新: `.github/workflows/update.yml` が毎日動き、
-  - 6月10日〜8月5日: ADF&G Bristol Bay Daily Salmon Run Summary から Naknek River の日別遡上数
-  - 11月〜12月: NOAA ERSST v5 から 9〜10月の水温
-  を取りに行き、変わっていれば `data/data.json` を更新します。計算はすべてページの中で行います。
-
-## 年に1回、人の手でやること
-
-ADF&G が毎年11月に出す翌年のブリストル湾ベニザケ予測のうち「Naknek」の回帰数を、`data/data.json` の `fc` に `"2028": 3500000` のように書き足します（ブルックス滝を通る数の予測に使います）。
+- 自動更新: `.github/workflows/update.yml`（アラスカ時間 20:17）
+  - 6月20日〜7月31日 毎日: ADF&G Bristol Bay Daily Salmon Run Summary から Naknek River の日別遡上数
+  - 8月1日・15日: シーズンの確定値
+  - 11月・12月の1日と15日: NOAA ERSST v5 の9〜10月の水温と、ADF&G の翌年ブリストル湾ベニザケ予測（PDF）の Naknek 回帰数
+  - 4月1日: 確認
+  変わっていれば `data/data.json` を更新します。計算はすべてページの中で行います。人の手でやることはありません。
 
 ## 注意
 
